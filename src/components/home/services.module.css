@@ -1,0 +1,351 @@
+.section {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  padding: 120px 0 144px;
+}
+
+.inner {
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: 80px;
+}
+
+.header {
+  align-items: start;
+  display: grid;
+  gap: 48px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 460px);
+  margin-bottom: 72px;
+}
+
+.headingBlock,
+.intro {
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--accent-text);
+  font-family: var(--font-label-family);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  margin: 0 0 16px;
+}
+
+.heading {
+  font-family: var(--font-display-family);
+  font-size: var(--type-section-heading);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.heading span {
+  display: block;
+}
+
+.headingAccent {
+  color: var(--accent-text);
+}
+
+.intro {
+  padding-top: 56px;
+}
+
+.description {
+  color: var(--text-secondary);
+  font-family: var(--font-body-family);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.mobileDescription {
+  display: none;
+}
+
+.cta {
+  margin-top: 24px;
+  min-height: 60px;
+  min-width: 210px;
+}
+
+.grid {
+  display: grid;
+  gap: 48px 40px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.imageFrame {
+  aspect-ratio: 4 / 3;
+  background: var(--bg-elevated);
+  overflow: hidden;
+  position: relative;
+}
+
+.cardImage {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.number {
+  align-items: center;
+  background: var(--bg-elevated);
+  border-radius: 999px;
+  color: var(--accent-text);
+  display: inline-flex;
+  font-family: var(--font-label-family);
+  font-size: 13px;
+  font-weight: 500;
+  height: 34px;
+  justify-content: center;
+  inset-block-start: 24px;
+  inset-inline-start: 24px;
+  letter-spacing: 0.06em;
+  min-width: 42px;
+  padding-inline: 9px;
+  position: absolute;
+}
+
+.cardContent {
+  padding: 16px 24px 22px;
+}
+
+.cardTitle {
+  color: var(--text-primary);
+  font-family: var(--font-body-family);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.cardDescription {
+  color: var(--text-secondary);
+  font-family: var(--font-body-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 4px 0 12px;
+  min-height: 48px;
+}
+
+.price {
+  align-items: baseline;
+  color: var(--accent-text);
+  display: flex;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.priceLabel {
+  font-family: var(--font-label-family);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.currencyIcon {
+  flex: 0 0 16px;
+  height: 16px;
+  object-fit: contain;
+  width: 16px;
+}
+
+.amount {
+  font-family: var(--font-body-family);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+:global(html[lang="ar"]) .eyebrow,
+:global(html[lang="ar"]) .priceLabel {
+  letter-spacing: 0;
+}
+
+:global(html[data-theme="dark"]) .card {
+  background: #171717;
+  border-color: rgb(255 255 255 / 7%);
+}
+
+:global(html[data-theme="light"]) .card {
+  box-shadow: 0 10px 30px rgb(13 13 26 / 10%);
+}
+
+:global(html[data-theme="light"]) .number {
+  background: var(--bg-base);
+}
+
+:global(html[data-theme="light"]) .currencyIcon {
+  filter: brightness(0);
+}
+
+:global(html[lang="ar"]) .heading {
+  letter-spacing: 0;
+  line-height: 1.18;
+  text-transform: none;
+}
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  .inner {
+    padding-inline: 40px;
+  }
+
+  .header {
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+  }
+
+  .heading {
+    font-size: clamp(68px, 7vw, var(--type-section-heading));
+  }
+
+  .grid {
+    gap: 32px 24px;
+  }
+
+  .cardContent {
+    padding-inline: 18px;
+  }
+
+  .cardTitle {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 0 72px;
+  }
+
+  .inner {
+    padding-inline: 24px;
+  }
+
+  .header {
+    display: block;
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    line-height: 18px;
+    margin: 0 0 8px;
+  }
+
+  .heading {
+    font-size: 44px;
+    letter-spacing: -0.035em;
+    line-height: 0.88;
+  }
+
+  :global(html[lang="ar"]) .heading {
+    font-size: 29px;
+    letter-spacing: 0;
+    line-height: 1.18;
+  }
+
+  .intro {
+    padding: 30px 0 0;
+  }
+
+  :global(html[lang="en"]) .intro {
+    padding-top: 43px;
+  }
+
+  :global(html[lang="ar"]) .intro {
+    padding-top: 18px;
+  }
+
+  .description {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .desktopDescription {
+    display: none;
+  }
+
+  .mobileDescription {
+    display: inline;
+  }
+
+  .cta {
+    display: none;
+  }
+
+  .grid {
+    gap: 24px 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    border-radius: 14px;
+  }
+
+  .imageFrame {
+    aspect-ratio: 164 / 156;
+  }
+
+  .number {
+    font-size: 11px;
+    height: 27px;
+    inset-block-start: 11px;
+    inset-inline-start: 11px;
+    min-width: 33px;
+    padding-inline: 7px;
+  }
+
+  .cardContent {
+    padding: 7px 10px 20px;
+  }
+
+  .cardTitle {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  .cardDescription {
+    display: none;
+  }
+
+  .price {
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    min-height: 23px;
+  }
+
+  .priceLabel {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .currencyIcon {
+    flex-basis: 13px;
+    height: 13px;
+    width: 13px;
+  }
+
+  .amount {
+    font-size: 15px;
+  }
+}

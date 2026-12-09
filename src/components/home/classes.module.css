@@ -1,0 +1,796 @@
+.section {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  padding: 120px 0 16px;
+}
+
+.inner {
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: 80px;
+}
+
+.header {
+  height: 240px;
+  position: relative;
+}
+
+.headingBlock {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  position: absolute;
+}
+
+.eyebrow {
+  color: var(--accent-text);
+  font-family: var(--font-label-family);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 18px;
+  margin: 0 0 18px;
+}
+
+.heading {
+  font-family: var(--font-display-family);
+  font-size: 104px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin: 0 0 0 -6px;
+  text-transform: uppercase;
+}
+
+.heading span {
+  display: block;
+  white-space: nowrap;
+}
+
+.headingAccent {
+  color: var(--accent-text);
+}
+
+.description {
+  color: var(--text-secondary);
+  font-family: var(--font-body-family);
+  font-size: 19px;
+  font-weight: 400;
+  inset-block-start: 180px;
+  inset-inline-end: 0;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 400px;
+  position: absolute;
+}
+
+.desktopDeck {
+  display: flex;
+  gap: 20px;
+  height: 460px;
+  margin-top: 80px;
+  width: calc(100% + 12px);
+}
+
+.desktopCard,
+.mobileCard {
+  background: #0c0c0c;
+  border: 0;
+  color: #fcfcfc;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+.desktopCard {
+  border: 3px solid transparent;
+  border-radius: 20px;
+  flex: 1 1 0;
+  min-width: 0;
+  transition:
+    flex-grow 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.desktopCard[data-active="true"] {
+  border-color: var(--accent-lime);
+  flex-grow: 2.867;
+}
+
+.cardImage {
+  object-fit: cover;
+  object-position: center top;
+  z-index: -2;
+}
+
+.cardShade {
+  background: linear-gradient(
+    180deg,
+    rgb(12 12 12 / 0%) 0%,
+    rgb(12 12 12 / 0%) 43%,
+    rgb(12 12 12 / 95%) 100%
+  );
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.cardSelect {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  inset: 0;
+  padding: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.cardSelect:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: -6px;
+}
+
+.cardNumber {
+  color: #fcfcfc;
+  font-family: var(--font-label-family);
+  font-size: 13px;
+  font-weight: 500;
+  inset-block-start: 19px;
+  inset-inline-start: 21px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.inactiveInfo {
+  inset: 25px 0 0 25px;
+  opacity: 1;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 180ms ease;
+  z-index: 2;
+}
+:global(html[lang="ar"]) .inactiveInfo {
+  inset: 25px 0 40px 25px;
+}
+
+.desktopCard[data-active="true"] .inactiveInfo {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.verticalTitle,
+.verticalDetail {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.verticalTitle {
+  bottom: 91px;
+  font-family: var(--font-display-family);
+  font-size: 44px;
+  font-weight: 900;
+  inset-inline-start: 24px;
+  line-height: 1;
+  transform: rotate(-90deg);
+  transform-origin: left bottom;
+}
+
+.verticalDetail {
+  bottom: 98px;
+  color: var(--accent-lime);
+  font-family: var(--font-label-family);
+  font-size: 12px;
+  font-weight: 500;
+  inset-inline-start: 78px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  transform: rotate(-90deg);
+  transform-origin: left bottom;
+}
+
+:global(html[lang="ar"]) .verticalTitle,
+:global(html[lang="ar"]) .verticalDetail {
+  transform: rotate(-90deg);
+  transform-origin: right bottom;
+}
+
+:global(html[lang="ar"]) .verticalTitle {
+  font-family: var(--font-display-family);
+  font-size: 29px;
+  line-height: 1.18;
+}
+
+:global(html[lang="ar"]) .verticalDetail {
+  font-family: var(--font-body-family);
+  letter-spacing: 0;
+}
+
+.activeInfo {
+  bottom: 37px;
+  inset-inline-start: 21px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transform: translateY(10px);
+  transition:
+    opacity 260ms ease,
+    transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+  visibility: hidden;
+  z-index: 2;
+}
+
+.desktopCard[data-active="true"] .activeInfo {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.activeTitle,
+.activeDetail {
+  display: block;
+  white-space: nowrap;
+}
+
+.activeTitle {
+  color: #fcfcfc;
+  font-family: var(--font-display-family);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  margin-top: 7px;
+}
+
+.activeDetail {
+  color: var(--accent-lime);
+  font-family: var(--font-label-family);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+:global(html[lang="ar"]) .activeTitle {
+  font-family: var(--font-display-family);
+  font-size: 29px;
+  line-height: 1.18;
+  text-align: start;
+}
+
+:global(html[lang="ar"]) .activeDetail {
+  font-family: var(--font-body-family);
+  letter-spacing: 0;
+  text-align: start;
+}
+
+.cardCta {
+  inset-block-start: 19px;
+  inset-inline-start: 21px;
+  position: absolute;
+  z-index: 3;
+}
+
+.schedule {
+  margin-top: 140px;
+}
+
+.weekTitle {
+  color: var(--text-muted);
+  font-family: var(--font-label-family);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 18px;
+  margin: 0;
+}
+
+:global(html[lang="ar"]) .weekTitle {
+  font-family: var(--font-body-family);
+  letter-spacing: 0;
+  text-align: end;
+}
+
+.dayScroller {
+  margin-top: 18px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dayScroller::-webkit-scrollbar,
+.mobileTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.dayList {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+}
+
+.dayButton {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-label-family);
+  font-size: 14px;
+  font-weight: 500;
+  height: 44px;
+  justify-content: center;
+  letter-spacing: 0.14em;
+  min-width: 88px;
+  padding: 0 20px;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+  white-space: nowrap;
+}
+
+.dayButton[data-active="true"] {
+  background: var(--accent-lime);
+  border-color: var(--accent-lime);
+  color: var(--accent-on-lime);
+}
+
+.mobileDay {
+  display: none;
+}
+
+:global(html[lang="ar"]) .dayButton {
+  font-family: var(--font-body-family);
+  letter-spacing: 0;
+}
+
+.scheduleRows {
+  border-top: 1px solid var(--border-subtle);
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+}
+
+.scheduleRow {
+  align-items: center;
+  border-bottom: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: 220px 340px 240px minmax(150px, 1fr) auto;
+  min-height: 96px;
+}
+
+.rowTime {
+  color: var(--text-primary);
+  font-family: var(--font-display-family);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rowClass {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.rowName {
+  color: var(--text-primary);
+  font-family: var(--font-body-family);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.rowCoach,
+.rowCoachDesktop {
+  color: var(--text-secondary);
+  font-family: var(--font-body-family);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.rowCoach {
+  display: none;
+}
+
+.rowAvailability {
+  color: var(--text-secondary);
+  font-family: var(--font-label-family);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.scheduleRow[data-status="available"] .rowAvailability {
+  color: var(--accent-text);
+}
+
+:global(html[lang="ar"]) .rowAvailability {
+  font-family: var(--font-body-family);
+  letter-spacing: 0;
+}
+
+.scheduleButton {
+  height: 57px;
+  justify-self: end;
+  min-width: 122px;
+}
+
+.scheduleRow[data-status="full"] .scheduleButton {
+  height: 58px;
+  min-width: 151px;
+}
+
+.emptySchedule {
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-body-family);
+  font-size: 16px;
+  margin: 40px 0 0;
+  padding: 28px 0;
+}
+
+.mobileCarousel {
+  display: none;
+}
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  .inner {
+    padding-inline: 40px;
+  }
+
+  .heading {
+    font-size: clamp(64px, 8vw, 92px);
+  }
+
+  .description {
+    font-size: 16px;
+    max-width: 34vw;
+  }
+
+  .scheduleRow {
+    grid-template-columns:
+      110px minmax(140px, 1fr) 100px minmax(110px, 0.8fr)
+      auto;
+  }
+
+  .rowName {
+    font-size: 18px;
+  }
+
+  .rowCoachDesktop {
+    font-size: 15px;
+  }
+
+  .rowAvailability {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 0 40px;
+  }
+
+  .inner {
+    padding-inline: 24px;
+  }
+
+  .header {
+    height: auto;
+  }
+
+  .headingBlock {
+    position: static;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    line-height: 18px;
+    margin-bottom: 8px;
+  }
+
+  .heading {
+    font-size: 41px;
+    letter-spacing: -0.035em;
+    line-height: 0.88;
+    margin-inline-start: -4px;
+  }
+
+  .description {
+    display: none;
+  }
+
+  .desktopDeck {
+    display: none;
+  }
+
+  .mobileCarousel {
+    display: block;
+    height: 416px;
+    margin-inline: -24px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .mobileTrack {
+    display: flex;
+    gap: 12px;
+    height: 380px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 20px 24px 0;
+    scroll-padding-inline: 24px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+
+  .mobileCard {
+    border-radius: 18px;
+    flex: 0 0 250px;
+    height: 340px;
+    padding: 0;
+    scroll-snap-align: start;
+    text-align: start;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobileCard:focus-visible {
+    outline: 2px solid var(--accent-lime);
+    outline-offset: -5px;
+  }
+
+  .mobileCard .cardShade {
+    background: linear-gradient(
+      180deg,
+      rgb(12 12 12 / 0%) 0%,
+      rgb(12 12 12 / 0%) 47%,
+      rgb(12 12 12 / 95%) 100%
+    );
+  }
+
+  .mobileTitle,
+  .mobileDetail {
+    inset-inline-start: 18px;
+    pointer-events: none;
+    position: absolute;
+    white-space: nowrap;
+    z-index: 1;
+  }
+
+  .mobileTitle {
+    bottom: 20px;
+    color: #fcfcfc;
+    font-family: var(--font-display-family);
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .mobileDetail {
+    bottom: 70px;
+    color: var(--accent-lime);
+    font-family: var(--font-label-family);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1;
+  }
+
+  :global(html[lang="ar"]) .eyebrow {
+    letter-spacing: 0;
+  }
+
+  :global(html[lang="ar"]) .heading {
+    font-size: 29px;
+    letter-spacing: 0;
+    line-height: 1.18;
+    margin-inline-start: 0;
+    text-transform: none;
+  }
+
+  :global(html[lang="ar"]) .mobileTitle {
+    font-family: var(--font-display-family);
+    font-size: 25px;
+    line-height: 1.18;
+    text-align: end;
+  }
+
+  :global(html[lang="ar"]) .mobileDetail {
+    font-family: var(--font-body-family);
+    letter-spacing: 0;
+    text-align: end;
+  }
+
+  .dots {
+    align-items: center;
+    display: flex;
+    gap: 6px;
+    inset-block-start: 392px;
+    inset-inline-start: 24px;
+    position: absolute;
+  }
+
+  .dot {
+    background: var(--border-strong);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    height: 8px;
+    padding: 0;
+    transition:
+      background-color 180ms ease,
+      width 180ms ease;
+    width: 8px;
+  }
+
+  .dot[data-active="true"] {
+    background: var(--accent-text);
+    width: 24px;
+  }
+
+  .schedule {
+    margin-top: 46px;
+  }
+
+  .weekTitle {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    line-height: 14px;
+  }
+
+  :global(html[lang="ar"]) .weekTitle {
+    letter-spacing: 0;
+  }
+
+  .dayScroller {
+    margin-inline: -24px;
+    margin-top: 12px;
+    padding-inline: 24px;
+    width: calc(100% + 48px);
+  }
+
+  .dayList {
+    gap: 8px;
+  }
+
+  .dayButton {
+    font-size: 12px;
+    height: 37px;
+    letter-spacing: 0.14em;
+    min-width: auto;
+    padding: 0 14px;
+  }
+
+  :global(html[lang="ar"]) .dayButton {
+    letter-spacing: 0;
+  }
+
+  .desktopDay {
+    display: none;
+  }
+
+  .mobileDay {
+    display: inline;
+  }
+
+  .scheduleRows {
+    margin-top: 27px;
+  }
+
+  .scheduleRow {
+    gap: 15px;
+    grid-template-columns: 73px minmax(0, 1fr) 94px;
+    min-height: 84px;
+  }
+
+  .rowTime {
+    font-size: 24px;
+  }
+
+  :global(html[lang="ar"]) .rowTime {
+    font-size: 22px;
+  }
+
+  .rowClass {
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .rowName {
+    font-size: 16px;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rowCoach {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rowCoachDesktop,
+  .rowAvailability {
+    display: none;
+  }
+
+  .scheduleButton {
+    height: 55px;
+    min-width: 94px;
+    padding-inline: 28px;
+  }
+
+  .scheduleButton :global(.c1-button__arrow) {
+    display: none;
+  }
+
+  .scheduleRow[data-status="full"] {
+    display: none;
+  }
+
+  .emptySchedule {
+    font-size: 14px;
+    margin-top: 27px;
+    padding: 24px 0;
+  }
+}
+
+:global(html[lang="ar"]) .desktopDeck {
+  margin-top: 40px;
+}
+
+:global(html[lang="ar"]) .schedule {
+  margin-top: 81px;
+}
+
+:global(html[lang="ar"]) .scheduleRow {
+  min-height: 89px;
+}
+
+@media (max-width: 767px) {
+  :global(html[lang="en"]) .header {
+    margin-bottom: 36px;
+  }
+
+  :global(html[lang="ar"]) .header {
+    margin-bottom: 17px;
+  }
+
+  :global(html[lang="ar"]) .schedule {
+    margin-top: 46px;
+  }
+
+  :global(html[lang="ar"]) .scheduleRow {
+    min-height: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktopCard,
+  .inactiveInfo,
+  .activeInfo,
+  .dayButton,
+  .dot {
+    transition: none;
+  }
+
+  .mobileTrack {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+}

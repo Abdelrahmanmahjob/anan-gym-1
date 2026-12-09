@@ -1,0 +1,850 @@
+.section {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  padding: 120px 0 76px;
+}
+
+.inner {
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: 80px;
+}
+
+.header {
+  height: 308px;
+  margin-block-end: 80px;
+  position: relative;
+}
+
+.eyebrow {
+  color: var(--accent-text);
+  font-family: var(--font-label-family);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 18px;
+  margin: 0 0 18px;
+}
+
+.heading {
+  font-family: var(--font-display-family);
+  font-size: 104px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.heading span {
+  display: block;
+}
+
+.billingToggle {
+  align-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  display: flex;
+  gap: 4px;
+  height: 61px;
+  inset-block-start: 196px;
+  inset-inline-end: 0;
+  padding: 6px;
+  position: absolute;
+  width: 260px;
+}
+
+.billingOption {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: 1 1 auto;
+  font-family: var(--font-body-family);
+  font-size: 16px;
+  font-weight: 500;
+  gap: 8px;
+  height: 47px;
+  justify-content: center;
+  padding: 0 14px;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+  white-space: nowrap;
+}
+
+.billingOption[data-active="true"] {
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+
+.discount {
+  align-items: center;
+  background: var(--accent-lime);
+  border-radius: var(--radius-pill);
+  color: var(--accent-on-lime);
+  display: inline-flex;
+  font-family: var(--font-label-family);
+  font-size: 11px;
+  font-weight: 500;
+  height: 20px;
+  letter-spacing: 0.1em;
+  padding-inline: 8px;
+}
+
+:global(html[lang="ar"]) .eyebrow,
+:global(html[lang="ar"]) .discount {
+  letter-spacing: 0;
+}
+
+.carousel {
+  height: 662px;
+  margin: 0 -80px;
+  position: relative;
+}
+
+.viewport {
+  cursor: grab;
+  height: 622px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 80px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+
+.viewport[data-dragging="true"] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.track {
+  align-items: flex-start;
+  display: flex;
+  gap: 28px;
+  padding: 20px 80px 0;
+  width: max-content;
+}
+
+.planCard {
+  background: var(--bg-base);
+  border: 1px solid var(--border-strong);
+  border-radius: 28px;
+  color: var(--text-primary);
+  display: flex;
+  flex: 0 0 408px;
+  flex-direction: column;
+  height: 542px;
+  margin-block-start: 40px;
+  overflow: hidden;
+  padding: 36px;
+  scroll-snap-align: start;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.planCard[data-featured="true"] {
+  background: var(--accent-lime);
+  border-color: var(--accent-lime);
+  color: var(--accent-on-lime);
+  height: 537px;
+  margin-block-start: 0;
+}
+
+.planHead {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.planName {
+  color: inherit;
+  font-family: var(--font-display-family);
+  font-size: 36px;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.popular {
+  align-items: center;
+  background: rgb(12 12 12 / 9%);
+  border-radius: var(--radius-pill);
+  color: var(--accent-on-lime);
+  display: inline-flex;
+  font-family: var(--font-label-family);
+  font-size: 11px;
+  font-weight: 500;
+  height: 24px;
+  letter-spacing: 0.14em;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+
+.description {
+  color: var(--text-secondary);
+  font-family: var(--font-body-family);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 24px 0 0;
+  white-space: nowrap;
+}
+
+.planCard[data-featured="true"] .description {
+  color: var(--accent-on-lime);
+}
+
+.price {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  height: 79px;
+  margin-top: 24px;
+  white-space: nowrap;
+}
+
+.currency {
+  flex: 0 0 48px;
+  height: 48px;
+  object-fit: contain;
+  width: 48px;
+}
+
+.amount {
+  color: inherit;
+  font-family: var(--font-display-family);
+  font-size: 88px;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.unit {
+  color: var(--text-secondary);
+  font-family: var(--font-body-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-inline-start: auto;
+}
+
+.planCard[data-featured="true"] .unit {
+  color: var(--accent-on-lime);
+}
+
+.divider {
+  background: var(--border-strong);
+  flex: 0 0 1px;
+  margin-top: 24px;
+  opacity: 0.75;
+  width: 100%;
+}
+
+.planCard[data-featured="true"] .divider {
+  background: rgb(12 12 12 / 25%);
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+  margin: 24px 0 12px;
+  padding: 0;
+}
+
+.feature {
+  align-items: center;
+  color: var(--text-primary);
+  display: flex;
+  font-family: var(--font-body-family);
+  font-size: 17px;
+  font-weight: 400;
+  gap: 12px;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.check {
+  color: var(--accent-text);
+  flex: 0 0 14px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.planCard[data-featured="true"] .feature,
+.planCard[data-featured="true"] .check {
+  color: var(--accent-on-lime);
+}
+
+.planButton {
+  flex: 0 0 60px;
+  margin-top: auto;
+  min-height: 60px;
+  width: 100%;
+}
+
+.planCard[data-featured="true"] .currency {
+  filter: brightness(0);
+}
+
+.price[data-billing="yearly"] .amount {
+  font-size: clamp(28px, 2.5vw, 34px);
+  letter-spacing: -0.035em;
+}
+
+.price[data-billing="yearly"] .currency {
+  flex-basis: 26px;
+  height: 26px;
+  width: 26px;
+}
+
+.dots {
+  inset-block-start: 638px;
+  inset-inline-start: 80px;
+  position: absolute;
+}
+
+.desktopDots,
+.mobileDots {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.mobileDots {
+  display: none;
+}
+
+.dot {
+  background: var(--border-strong);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  height: 8px;
+  padding: 0;
+  transition:
+    background-color 180ms ease,
+    width 180ms ease;
+  width: 8px;
+}
+
+.dot[data-active="true"] {
+  background: var(--accent-text);
+  width: 24px;
+}
+
+.perks {
+  align-items: center;
+  color: var(--text-secondary);
+  display: flex;
+  font-family: var(--font-body-family);
+  font-size: 14px;
+  gap: 32px;
+  justify-content: center;
+  list-style: none;
+  margin: 58px auto 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.perks li::before {
+  color: var(--accent-text);
+  content: "✦";
+  display: inline-block;
+  margin-inline-end: 8px;
+}
+
+:global(html[data-theme="light"]) .currency {
+  filter: brightness(0);
+}
+
+:global(html[lang="ar"]) .eyebrow,
+:global(html[lang="ar"]) .discount,
+:global(html[lang="ar"]) .popular {
+  letter-spacing: 0;
+}
+
+:global(html[lang="ar"]) .heading {
+  font-size: 62px;
+  letter-spacing: 0;
+  line-height: 1.18;
+  text-transform: none;
+}
+
+:global(html[lang="ar"]) .header {
+  height: 195.32px;
+}
+
+:global(html[lang="ar"]) .billingToggle {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+
+:global(html[lang="ar"]) .carousel {
+  height: 693px;
+}
+
+:global(html[lang="ar"]) .viewport {
+  height: 653px;
+}
+
+:global(html[lang="ar"]) .planCard {
+  height: 521px;
+}
+
+:global(html[lang="ar"]) .planCard[data-featured="true"] {
+  height: 516px;
+}
+
+:global(html[lang="ar"]) .planName {
+  font-family: var(--font-display-family);
+  font-size: 26px;
+  font-style: normal;
+  line-height: 1.18;
+}
+
+:global(html[lang="ar"]) .description,
+:global(html[lang="ar"]) .unit,
+:global(html[lang="ar"]) .feature,
+:global(html[lang="ar"]) .billingOption,
+:global(html[lang="ar"]) .perks {
+  font-family: var(--font-body-family);
+}
+
+:global(html[lang="ar"]) .description {
+  text-align: start;
+}
+
+:global(html[lang="ar"]) .amount {
+  font-family: var(--font-display-family);
+  font-size: 53px;
+  letter-spacing: 0;
+  line-height: 1.18;
+}
+
+:global(html[lang="ar"]) .unit {
+  font-size: 16px;
+}
+
+:global(html[lang="ar"]) .features {
+  align-items: stretch;
+}
+
+:global(html[lang="ar"]) .planCard {
+  text-align: right;
+}
+
+:global(html[lang="ar"]) .feature {
+  direction: rtl;
+  flex-direction: row;
+  font-size: 17px;
+  justify-content: flex-start !important;
+  text-align: right;
+  width: 100%;
+}
+
+:global(html[lang="ar"]) .planHead {
+  justify-content: flex-start;
+}
+
+:global(html[lang="ar"]) .price {
+  direction: rtl;
+  flex-direction: row;
+}
+
+:global(html[lang="ar"]) .price .amount {
+  order: 1;
+}
+
+:global(html[lang="ar"]) .price .currency {
+  order: 2;
+}
+
+:global(html[lang="ar"]) .price .unit {
+  order: 3;
+}
+
+:global(html[lang="ar"]) .price .unit {
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+
+:global(html[lang="ar"]) .planButton {
+  margin-top: 20px;
+}
+
+:global(html[lang="ar"]) .price[data-billing="yearly"] .amount {
+  font-size: clamp(26px, 2.3vw, 32px);
+  letter-spacing: 0;
+}
+
+:global(html[lang="ar"]) .price[data-billing="yearly"] .currency {
+  flex-basis: 24px;
+  height: 24px;
+  width: 24px;
+}
+
+:global(html[lang="ar"]) .check {
+  font-family: var(--font-body-family);
+  font-size: 16px;
+}
+
+:global(html[lang="ar"]) .dots {
+  inset-inline-start: auto;
+  inset-inline-end: 80px;
+}
+
+:global(html[lang="ar"]) .perks {
+  margin-top: 27px;
+}
+
+:global(html[lang="ar"]) .perks li::before {
+  margin-inline-end: 0;
+  margin-inline-start: 8px;
+}
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  .inner {
+    padding-inline: 40px;
+  }
+
+  .heading {
+    font-size: clamp(64px, 8vw, 92px);
+  }
+
+  .track {
+    padding-inline: 40px;
+  }
+
+  .carousel {
+    margin-inline: -40px;
+  }
+
+  .dots {
+    inset-inline-start: 40px;
+  }
+
+  :global(html[lang="ar"]) .dots {
+    inset-inline-start: auto;
+    inset-inline-end: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 0 36px;
+  }
+
+  .inner {
+    padding-inline: 24px;
+  }
+
+  .header,
+  :global(html[lang="ar"]) .header {
+    height: 222px;
+    margin-block-end: 0;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    line-height: 15px;
+    margin-bottom: 11px;
+  }
+
+  .heading {
+    font-size: 41px;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    margin-inline-start: -4px;
+  }
+
+  .headingBlock {
+    position: absolute;
+    inset-block-start: 0;
+  }
+
+  .billingToggle {
+    height: 51px;
+    inset-block-start: 154px;
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+    padding: 5px;
+    width: 215px;
+  }
+
+  .billingOption {
+    font-size: 14px;
+    gap: 6px;
+    height: 41px;
+    padding-inline: 10px;
+  }
+
+  .discount {
+    font-size: 9px;
+    height: 18px;
+    letter-spacing: 0;
+    padding-inline: 6px;
+  }
+
+  .carousel,
+  :global(html[lang="ar"]) .carousel {
+    height: 499px;
+    margin: 0 -24px;
+  }
+
+  .viewport,
+  :global(html[lang="ar"]) .viewport {
+    height: 463px;
+    scroll-padding-inline: 24px;
+  }
+
+  .track {
+    gap: 12px;
+    padding: 20px 24px 0;
+  }
+
+  .planCard {
+    border-radius: 24px;
+    flex-basis: 306px;
+    height: 423px;
+    margin-block-start: 0;
+    padding: 28px 24px;
+    scroll-snap-align: start;
+  }
+
+  .planCard[data-billing="yearly"] .amount {
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+
+  .price[data-billing="yearly"] .currency {
+    flex-basis: 20px;
+    height: 20px;
+    width: 20px;
+  }
+
+  .planCard[data-plan-id="pro"] {
+    order: -1;
+  }
+
+  .planCard[data-featured="true"] {
+    height: 418px;
+  }
+
+  .planHead {
+    min-height: 30px;
+  }
+
+  .planName {
+    font-size: 30px;
+  }
+
+  .popular {
+    font-size: 10px;
+    height: 21px;
+    letter-spacing: 0.08em;
+    padding-inline: 8px;
+  }
+
+  .description {
+    font-size: 15px;
+    margin-top: 18px;
+  }
+
+  .price {
+    gap: 8px;
+    height: 58px;
+    margin-top: 18px;
+  }
+
+  .currency {
+    flex-basis: 36px;
+    height: 36px;
+    width: 36px;
+  }
+
+  .amount {
+    font-size: 64px;
+  }
+
+  .unit {
+    font-size: 14px;
+  }
+
+  .divider {
+    margin-top: 18px;
+  }
+
+  .features {
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .feature {
+    font-size: 15px;
+    gap: 10px;
+    line-height: 23px;
+  }
+
+  .check {
+    font-size: 17px;
+  }
+
+  .planButton {
+    flex-basis: 57px;
+    min-height: 57px;
+  }
+
+  .dots {
+    inset-block-start: 475px;
+    inset-inline-start: 24px;
+  }
+
+  .desktopDots {
+    display: none;
+  }
+
+  .mobileDots {
+    display: flex;
+  }
+
+  .perks {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 13px;
+    gap: 3px 8px;
+    justify-content: flex-start;
+    line-height: 1.6;
+    margin: 89px 0 0;
+    max-width: 342px;
+    white-space: normal;
+  }
+
+  .perks li::before {
+    margin-inline-end: 5px;
+  }
+
+  :global(html[lang="ar"]) .heading {
+    font-size: 29px;
+    letter-spacing: 0;
+    line-height: 1.18;
+    margin-inline-start: 0;
+    text-transform: none;
+  }
+
+  :global(html[lang="ar"]) .header {
+    height: 228px;
+  }
+
+  :global(html[lang="ar"]) .billingToggle {
+    inset-block-start: 127.32px;
+    inset-inline-start: auto;
+    width: 204px;
+  }
+
+  :global(html[lang="ar"]) .billingOption {
+    font-family: var(--font-body-family);
+    font-size: 13px;
+  }
+
+  :global(html[lang="ar"]) .popular {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  :global(html[lang="ar"]) .planCard {
+    height: 412px;
+  }
+
+  :global(html[lang="ar"]) .planCard[data-featured="true"] {
+    height: 407px;
+  }
+
+  :global(html[lang="ar"]) .planName {
+    font-size: 27px;
+    font-style: normal;
+    line-height: 1.18;
+  }
+
+  :global(html[lang="ar"]) .planHead {
+    align-self: stretch;
+  }
+
+  :global(html[lang="ar"]) .description {
+    font-size: 15px;
+  }
+
+  :global(html[lang="ar"]) .amount {
+    font-size: 38px;
+    letter-spacing: 0;
+    line-height: 1.18;
+  }
+
+  :global(html[lang="ar"]) .price[data-billing="yearly"] .amount {
+    font-size: 20px;
+  }
+
+  :global(html[lang="ar"]) .price[data-billing="yearly"] .currency {
+    flex-basis: 18px;
+    height: 18px;
+    width: 18px;
+  }
+
+  :global(html[lang="ar"]) .unit {
+    font-size: 14px;
+  }
+
+  :global(html[lang="ar"]) .feature {
+    font-size: 14px;
+    gap: 8px;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  :global(html[lang="ar"]) .planButton {
+    margin-top: 14px;
+  }
+
+  :global(html[lang="ar"]) .perks {
+    gap: 3px 6px;
+    margin-top: 66px;
+    text-align: start;
+  }
+
+  :global(html[data-theme="light"]) .currency {
+    filter: brightness(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .billingOption,
+  .planCard,
+  .dot,
+  .viewport {
+    scroll-behavior: auto;
+    transition: none;
+  }
+
+  .viewport {
+    scroll-snap-type: none;
+  }
+}

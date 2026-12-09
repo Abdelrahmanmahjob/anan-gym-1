@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --space-section: 140px;
+  --space-gutter: 80px;
+  --type-display-xl: 160px;
+  --type-display-l: 96px;
+  --type-display-m: 56px;
+  --type-body-large: 22px;
+  --type-body: 17px;
+  --type-label: 14px;
+}
+
+@theme inline {
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-inverse: var(--bg-inverse);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+  --color-accent-lime: var(--accent-lime);
+  --color-accent-on-lime: var(--accent-on-lime);
+  --color-accent-text: var(--accent-text);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-royal: var(--accent-royal);
+  --color-accent-on-blue: var(--accent-on-blue);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+  --font-label: var(--font-label-family);
+  --font-special: var(--font-special-family);
+  --text-display-xl: var(--type-display-xl);
+  --text-display-xl--line-height: 0.92;
+  --text-display-l: var(--type-display-l);
+  --text-display-l--line-height: 0.92;
+  --text-display-m: var(--type-display-m);
+  --text-display-m--line-height: 0.92;
+  --text-hero: var(--type-hero);
+  --text-hero--line-height: var(--type-hero-line-height);
+  --text-section-heading: var(--type-section-heading);
+  --text-section-heading--line-height: var(--type-section-line-height);
+  --text-body-large: var(--type-body-large);
+  --text-body-large--line-height: 1.5;
+  --text-body: var(--type-body);
+  --text-body--line-height: 1.5;
+  --text-label: var(--type-label);
+  --text-label--line-height: 1.5;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --spacing-section: 140px;
+  --spacing-gutter: 80px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-base: #0c0c0c;
+  --bg-surface: #161616;
+  --bg-elevated: #1f1f1f;
+  --bg-inverse: #fcfcfc;
+  --text-primary: #fcfcfc;
+  --text-secondary: #b5b5b5;
+  --text-muted: #8a8a8a;
+  --text-inverse: #0c0c0c;
+  --accent-lime: #d3fe31;
+  --accent-on-lime: #0c0c0c;
+  --accent-text: #d3fe31;
+  --accent-blue: #0066ff;
+  --accent-royal: #0c38a6;
+  --accent-on-blue: #fcfcfc;
+  --border-subtle: #2a2a2a;
+  --border-strong: #3d3d3d;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-base: #f4f4f1;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eaeae5;
+  --bg-inverse: #0c0c0c;
+  --text-primary: #0c0c0c;
+  --text-secondary: #4a4a4a;
+  --text-muted: #6b6b6b;
+  --text-inverse: #fcfcfc;
+  --accent-lime: #d3fe31;
+  --accent-on-lime: #0c0c0c;
+  --accent-text: #0052cc;
+  --accent-blue: #0066ff;
+  --accent-royal: #0c38a6;
+  --accent-on-blue: #fcfcfc;
+  --border-subtle: #e0e0da;
+  --border-strong: #c9c9c2;
+}
+
+html[lang="en"] {
+  --font-display-family: var(--font-display-en), Arial, sans-serif;
+  --font-body-family: var(--font-body-en), Arial, sans-serif;
+  --font-label-family: var(--font-label-en), Arial, sans-serif;
+  --type-hero: 112px;
+  --type-hero-line-height: 0.88;
+  --type-section-heading: 104px;
+  --type-section-line-height: 0.88;
+}
+
+html {
+  --font-special-family: var(--font-special-en), Arial, sans-serif;
+}
+
+html[lang="ar"] {
+  --font-display-family: var(--font-display-ar), Arial, sans-serif;
+  --font-body-family: var(--font-body-ar), Arial, sans-serif;
+  --font-label-family: var(--font-body-ar), Arial, sans-serif;
+  --type-hero: 72px;
+  --type-hero-line-height: 1.18;
+  --type-section-heading: 62px;
+  --type-section-line-height: 1.18;
+}
+
+@media (max-width: 767px) {
+  html[lang="en"] {
+    --type-hero: 66px;
+  }
+
+  html[lang="ar"] {
+    --type-hero: 43px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body-family);
+  font-size: 17px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--accent-lime);
+  color: var(--accent-on-lime);
+}
