@@ -19,7 +19,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## ANAN Gym project rules
 
 - Use Concept 1 (C1) from the official Figma file as the only design source. Do not use C2 or C3.
-- Read `DESIGN_SYSTEM.md`, `DESIGN_REFERENCES.md`, and `PROJECT_PROGRESS.md` before starting a new implementation task.
+- Read `DESIGN_SYSTEM.md`, before starting a new implementation task.
 - The Design System and Navbar are complete and approved. Preserve them; modify approved components only when the current task explicitly requires a change.
 - The project is in actual website development. Implement ordinary work directly in the official project structure and website pages. Never add separate preview routes or temporary demo pages.
 - The user handles manual website testing. Do not start a development server, open the website/browser, or create screenshots or visual QA sessions unless explicitly requested. Run relevant automated checks such as ESLint and TypeScript.
