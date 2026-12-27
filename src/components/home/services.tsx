@@ -2,106 +2,10 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import type { AppLocale } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/design-system/button";
+import { services } from "@/components/services/services-paths-data";
 import styles from "./services.module.css";
-
-type Service = {
-  image: string;
-  en: { title: string; description: string; price: string };
-  ar: { title: string; description: string; price: string };
-  alt: { en: string; ar: string };
-};
-
-const services: Service[] = [
-  {
-    image: "/images/home/services/personal-training.webp",
-    en: {
-      title: "Personal training",
-      description: "One-on-one sessions with a plan built around your goal.",
-      price: "199",
-    },
-    ar: {
-      title: "تدريب شخصي",
-      description: "جلسات فردية بخطة مبنية على هدفك.",
-      price: "199",
-    },
-    alt: { en: "Personal training", ar: "تدريب شخصي" },
-  },
-  {
-    image: "/images/home/services/group-classes.webp",
-    en: {
-      title: "Group classes",
-      description: "HIIT, cycling, boxing and strength, every day.",
-      price: "149",
-    },
-    ar: {
-      title: "كلاسات جماعية",
-      description: "HIIT ودراجات وملاكمة وقوة، كل يوم.",
-      price: "149",
-    },
-    alt: { en: "Group fitness classes", ar: "كلاسات لياقة جماعية" },
-  },
-  {
-    image: "/images/home/services/boxing-combat.webp",
-    en: {
-      title: "Boxing & combat",
-      description:
-        "Technique, pad work and conditioning with certified coaches.",
-      price: "179",
-    },
-    ar: {
-      title: "ملاكمة وفنون قتالية",
-      description: "تكنيك وتمارين بالأكف ولياقة مع مدربين معتمدين.",
-      price: "179",
-    },
-    alt: {
-      en: "Boxing and combat training",
-      ar: "تدريب الملاكمة والفنون القتالية",
-    },
-  },
-  {
-    image: "/images/home/services/strength-program.webp",
-    en: {
-      title: "Strength program",
-      description: "A 12-week progressive plan with regular check-ins.",
-      price: "249",
-    },
-    ar: {
-      title: "برنامج القوة",
-      description: "خطة متدرجة لـ 12 أسبوع مع متابعة دورية.",
-      price: "249",
-    },
-    alt: { en: "Strength training program", ar: "برنامج تدريب القوة" },
-  },
-  {
-    image: "/images/home/services/indoor-cycling.webp",
-    en: {
-      title: "Indoor cycling",
-      description: "Rhythm rides in a dedicated studio.",
-      price: "99",
-    },
-    ar: {
-      title: "ركوب الدراجات",
-      description: "جلسات بإيقاع في استوديو مخصص.",
-      price: "99",
-    },
-    alt: { en: "Indoor cycling studio", ar: "استوديو ركوب الدراجات" },
-  },
-  {
-    image: "/images/home/services/recovery-zone.webp",
-    en: {
-      title: "Recovery zone",
-      description: "Sauna, steam and guided stretching.",
-      price: "89",
-    },
-    ar: {
-      title: "منطقة الاستشفاء",
-      description: "ساونا وبخار وإطالة بإشراف.",
-      price: "89",
-    },
-    alt: { en: "Gym recovery zone", ar: "منطقة الاستشفاء في النادي" },
-  },
-];
 
 function hasPublicAsset(publicPath: string) {
   return existsSync(path.join(process.cwd(), "public", publicPath.slice(1)));
@@ -163,6 +67,7 @@ export function Services({ locale }: { locale: AppLocale }) {
             <Button
               className={styles.cta}
               direction={isArabic ? "rtl" : "ltr"}
+              href={`/${locale}/services`}
               label={copy.cta}
               showArrow
               variant="outline"
@@ -172,12 +77,17 @@ export function Services({ locale }: { locale: AppLocale }) {
 
         <ul aria-label={copy.label} className={styles.grid}>
           {services.map((service, index) => {
-            const item = service[locale];
+            const item = {
+              title: service.title[locale],
+              description: service.description[locale],
+              price: service.price,
+            };
             const imageExists = hasPublicAsset(service.image);
             const currencyIconExists = hasPublicAsset("/icons/saudi-riyal.svg");
 
             return (
-              <li className={styles.card} key={service.image}>
+              <li className={styles.card} key={service.id}>
+                <Link aria-label={`${copy.cta}: ${item.title}`} className={styles.cardLink} href={`/services/${service.id}`}>
                 <div className={styles.imageFrame}>
                   {imageExists && (
                     <Image
@@ -213,6 +123,7 @@ export function Services({ locale }: { locale: AppLocale }) {
                     <span className={styles.amount}>{item.price}</span>
                   </div>
                 </div>
+                </Link>
               </li>
             );
           })}

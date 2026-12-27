@@ -1,0 +1,230 @@
+.hero {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+.frame {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 64px 80px 80px;
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 664fr) minmax(0, 560fr);
+  gap: 56px;
+  align-items: center;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+}
+.eyebrow,
+.title,
+.vertical {
+  margin: 0;
+}
+.eyebrow {
+  color: var(--accent-text);
+  font: 500 13px/1.5 var(--font-label-family);
+  letter-spacing: 0.16em;
+}
+.title {
+  font: italic 900 80px/0.92 var(--font-display-family);
+}
+.title span {
+  display: block;
+}
+.filled {
+  color: var(--accent-text);
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font: 500 14px/1.5 var(--font-body-family);
+}
+.breadcrumb [aria-current],
+.breadcrumb a:hover {
+  color: var(--text-primary);
+}
+.visual {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 560 / 440;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--bg-elevated);
+}
+.photo img {
+  object-fit: cover;
+  object-position: center top;
+}
+.tag {
+  position: absolute;
+  inset-inline-start: -36px;
+  inset-block-end: 31px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  background: var(--bg-surface);
+}
+.icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 10px;
+  background: var(--accent-lime);
+}
+.tagText {
+  display: flex;
+  flex-direction: column;
+}
+.tagText strong {
+  font: italic 900 20px/1.1 var(--font-display-family);
+}
+.tagText small {
+  color: var(--text-secondary);
+  font: 500 11px/1.5 var(--font-label-family);
+  letter-spacing: 0.1em;
+}
+.vertical {
+  position: absolute;
+  inset-inline-end: -36px;
+  bottom: 0;
+  color: var(--text-secondary);
+  font: 500 12px/1.5 var(--font-label-family);
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.eyebrow,
+.title span,
+.breadcrumb,
+.visual,
+.vertical {
+  animation: reveal 750ms both;
+}
+.outline {
+  animation-delay: 80ms;
+}
+.filled {
+  animation-delay: 160ms;
+}
+.breadcrumb {
+  animation-delay: 240ms;
+}
+.visual {
+  animation-delay: 180ms;
+}
+.vertical {
+  animation-delay: 320ms;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+:global(html[lang="ar"]) .title {
+  font-style: normal;
+  line-height: 1.25;
+}
+:global(html[lang="ar"]) .outline {
+  -webkit-text-stroke-width: 1px;
+}
+:global(html[lang="ar"]) .eyebrow,
+:global(html[lang="ar"]) .tagText small,
+:global(html[lang="ar"]) .vertical {
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+:global(html[lang="ar"]) .tagText strong {
+  font-style: normal;
+}
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .frame {
+    padding-inline: clamp(40px, 5.55vw, 80px);
+  }
+  .row {
+    gap: clamp(32px, 3.9vw, 56px);
+  }
+  .title {
+    font-size: clamp(56px, 5.56vw, 80px);
+  }
+  .vertical {
+    display: none;
+  }
+}
+@media (max-width: 1099px) {
+  .frame {
+    max-width: 800px;
+    padding: 48px 40px 64px;
+  }
+  .row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .content {
+    gap: 18px;
+  }
+  .title {
+    font-size: clamp(44px, 6vw, 64px);
+  }
+  .visual {
+    width: 100%;
+    max-width: 560px;
+    align-self: center;
+  }
+  .tag {
+    inset-inline-start: 16px;
+    inset-block-end: 16px;
+  }
+  .vertical {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .frame {
+    padding: 28px 20px 40px;
+  }
+  .title {
+    font-size: clamp(36px, 11.28vw, 44px);
+  }
+  .visual {
+    max-width: none;
+    aspect-ratio: 350 / 240;
+  }
+  .photo {
+    border-radius: 20px;
+  }
+  .tag {
+    inset-block-end: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow,
+  .title span,
+  .breadcrumb,
+  .visual,
+  .vertical {
+    animation: none;
+  }
+}

@@ -1,0 +1,234 @@
+.section {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  padding: 120px 80px;
+}
+.inner {
+  display: grid;
+  max-width: 1280px;
+  margin-inline: auto;
+  grid-template-columns: 600px minmax(0, 592px);
+  align-items: center;
+  gap: 88px;
+}
+.visual {
+  position: relative;
+  aspect-ratio: 600 / 540;
+}
+.image {
+  object-fit: cover;
+  border-radius: 28px;
+}
+.sticker {
+  position: absolute;
+  inset-block-start: 28px;
+  inset-inline-end: 28px;
+  display: flex;
+  width: 112px;
+  height: 112px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transform: rotate(12deg);
+  border: 1px solid var(--accent-lime);
+  border-radius: 50%;
+  background: var(--accent-lime);
+  color: var(--accent-on-lime);
+  font: italic 900 20px/0.95 var(--font-display-family);
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.eyebrow,
+.title,
+.subtitle,
+.body {
+  margin: 0;
+}
+.eyebrow {
+  color: var(--accent-text);
+  font: 500 13px/1.5 var(--font-label-family);
+  letter-spacing: 0.16em;
+}
+.title {
+  font: italic 900 52px/0.92 var(--font-display-family);
+}
+.title span {
+  display: block;
+}
+.title span + span {
+  color: var(--accent-text);
+}
+.subtitle {
+  font: 700 24px/1.35 var(--font-body-family);
+}
+.body {
+  max-width: 560px;
+  color: var(--text-secondary);
+  font: 400 17px/1.5 var(--font-body-family);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.packagesLink,
+.downLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border-radius: 999px;
+  color: var(--accent-on-lime);
+  background: var(--accent-lime);
+  font: 700 16px/1.5 var(--font-body-family);
+  text-decoration: none;
+}
+.packagesLink {
+  padding: 16px 26px;
+}
+.downLink {
+  width: 54px;
+  min-height: 54px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 20px;
+}
+.packagesLink:focus-visible,
+.downLink:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 4px;
+}
+:global(html[lang="ar"]) .eyebrow {
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+:global(html[lang="ar"]) .title {
+  font-style: normal;
+  line-height: 1.25;
+}
+:global(html[lang="ar"]) .subtitle {
+  font-family: var(--font-label-family);
+  line-height: 1.35;
+}
+:global(html[lang="ar"]) .body {
+  font-family: var(--font-label-family);
+  line-height: 1.65;
+}
+:global(html[lang="ar"]) .packagesLink,
+:global(html[lang="ar"]) .downLink {
+  font-family: var(--font-label-family);
+  line-height: 1.65;
+}
+@media (max-width: 1439px) and (min-width: 768px) {
+  .section {
+    padding-inline: clamp(40px, 5.55vw, 80px);
+  }
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(36px, 6.1vw, 88px);
+  }
+}
+@media (max-width: 767px) {
+  .section {
+    padding: 64px 20px;
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .visual {
+    width: 100%;
+    aspect-ratio: 350 / 300;
+  }
+  .image {
+    border-radius: 20px;
+  }
+  .sticker {
+    width: 96px;
+    height: 96px;
+    inset-block-start: 14px;
+    inset-inline-end: 14px;
+    font-size: 17px;
+  }
+  .content {
+    gap: 14px;
+  }
+  .title {
+    font-size: 32px;
+  }
+  .subtitle {
+    font-size: 19px;
+  }
+  .body {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visual {
+    animation: photo-in 700ms ease-out both;
+  }
+  .sticker {
+    animation: sticker-in 700ms 180ms ease-out both;
+  }
+  .content > * {
+    animation: copy-in 650ms ease-out both;
+  }
+  .content > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .content > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .content > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+  .content > :nth-child(5) {
+    animation-delay: 320ms;
+  }
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 0 12% round 28px);
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 round 28px);
+    transform: scale(1);
+  }
+}
+@keyframes sticker-in {
+  from {
+    opacity: 0;
+    transform: rotate(0) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(12deg) scale(1);
+  }
+}
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual,
+  .sticker,
+  .content > * {
+    animation: none;
+  }
+}

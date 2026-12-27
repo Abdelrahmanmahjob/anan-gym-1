@@ -10,7 +10,8 @@
 
 .headerInner {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   justify-content: space-between;
   width: 100%;
@@ -31,17 +32,10 @@
 }
 
 .desktopNav {
-  position: absolute;
-  inset-inline-start: 50%;
-  top: 50%;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 36px;
-  transform: translate(-50%, -50%);
-}
-
-:global(html[dir="rtl"]) .desktopNav {
-  transform: translate(50%, -50%);
+  justify-self: center;
 }
 
 .desktopActions {
@@ -49,6 +43,7 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 24px;
+  justify-self: end;
 }
 
 :global(html[dir="ltr"]) .desktopActions { margin-inline-end: 25px; }
@@ -298,7 +293,7 @@
 
 @media (max-width: 1099px) {
   .header { height: 64px; }
-  .headerInner { padding-inline-start: 20px; padding-inline-end: 16px; }
+  .headerInner { grid-template-columns: 1fr auto; padding-inline-start: 20px; padding-inline-end: 16px; }
   .logo { width: 119.25px; height: 36px; }
   .logoMark { width: 25.5px; height: 36px; }
   .wordmarkPrimary { font-size: 22px; }
@@ -345,3 +340,28 @@
 @media (prefers-reduced-motion: reduce) {
   .menuOverlay { transition: none; }
 }
+.classesDisclosure { position: relative; }
+.navTrigger { border: 0; background: transparent; padding-inline: 0; cursor: pointer; }
+.navTrigger :global(.c1-nav-item__label) { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.navTrigger[data-state="active"] :global(.c1-nav-item__indicator) { background: var(--accent-lime); opacity: 1; }
+.navTrigger[data-state="active"] :global(.c1-nav-item__label) { color: var(--text-primary); font-weight: 700; }
+.classesDropdown {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  min-width: 150px;
+  padding: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+.classesDropdown a, .classesDropdown span { display: block; padding: 8px 12px; white-space: nowrap; }
+.classesDropdown a:hover, .classesDropdown a[aria-current="page"],
+.mobileSubitems a[aria-current="page"], .menuItem[aria-current="page"],
+.mobileDisclosure[data-active="true"] { color: var(--accent-text); }
+.classesDropdown span, .mobileSubitems span { color: var(--text-muted); }
+.mobileDisclosure { width: 100%; text-align: start; background: transparent; border-inline: 0; border-block-start: 0; cursor: pointer; }
+.mobileDisclosure svg { margin-inline-start: auto; }
+.mobileSubitems { padding-inline-start: 32px; }
+.mobileSubitems a, .mobileSubitems span { display: block; padding-block: 10px; }

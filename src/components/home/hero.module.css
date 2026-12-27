@@ -139,12 +139,6 @@
   color: var(--hero-text);
 }
 
-.outlineLine {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--hero-text);
-  paint-order: stroke fill;
-}
-
 .accentLine {
   color: var(--hero-accent);
 }
@@ -299,7 +293,7 @@
 }
 
 :global(html[lang="ar"]) .outlineLine {
-  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-width: 0.75px;
 }
 
 :global(html[lang="ar"]) .description {
@@ -503,7 +497,7 @@
   }
 
   :global(html[lang="ar"]) .outlineLine {
-    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-width: 0.5px;
   }
 
   :global(html[lang="ar"]) .description {

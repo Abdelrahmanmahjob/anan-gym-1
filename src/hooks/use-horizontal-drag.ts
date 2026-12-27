@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 
 type DragHandlers = Readonly<{
   onPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => void;
@@ -8,6 +8,7 @@ type DragHandlers = Readonly<{
   onPointerUp: (event: ReactPointerEvent<HTMLDivElement>) => void;
   onPointerCancel: (event: ReactPointerEvent<HTMLDivElement>) => void;
   onLostPointerCapture: (event: ReactPointerEvent<HTMLDivElement>) => void;
+  onClickCapture: (event: ReactMouseEvent<HTMLDivElement>) => void;
 }>;
 
 type RtlScrollType = "negative" | "reverse" | "default";
@@ -89,8 +90,9 @@ export function scrollToInlineStart(
   );
 }
 
-export function useHorizontalDrag(isRtl: boolean) {
-  const activePointer = useRef<{ id: number; clientX: number; inlineScroll: number } | null>(null);
+export function useHorizontalDrag(isRtl: boolean, options: { allowLinkDrag?: boolean; allowButtonDrag?: boolean } = {}) {
+  const activePointer = useRef<{ id: number; startX: number; startScroll: number; moved: boolean } | null>(null);
+  const cancelNextClick = useRef(false);
   const [isDragging, setIsDragging] = useState(false);
 
   const stopDragging = useCallback((pointerId?: number) => {
@@ -109,31 +111,44 @@ export function useHorizontalDrag(isRtl: boolean) {
   const dragHandlers: DragHandlers = {
     onPointerDown(event) {
       if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
-      if (event.target instanceof Element && event.target.closest("button, a, input, textarea, select, [data-no-drag]")) return;
+      cancelNextClick.current = false;
+      const targetElement = event.target instanceof Element ? event.target : null;
+      const isDraggableLink = Boolean(options.allowLinkDrag && targetElement?.closest("a[data-drag-link]"));
+      const draggableButton = options.allowButtonDrag ? targetElement?.closest("button") : null;
+      if (targetElement) {
+        const interactive = targetElement.closest("button, a, input, textarea, select, [data-no-drag]");
+        if (interactive && !isDraggableLink && !draggableButton) return;
+      }
 
       activePointer.current = {
         id: event.pointerId,
-        clientX: event.clientX,
-        inlineScroll: getInlineScrollPosition(event.currentTarget, isRtl),
+        startX: event.clientX,
+        startScroll: getInlineScrollPosition(event.currentTarget, isRtl),
+        moved: false,
       };
-      if (event.pointerType === "mouse") event.preventDefault();
-      event.currentTarget.setPointerCapture(event.pointerId);
+      if (event.pointerType === "mouse" && !isDraggableLink && !draggableButton) event.preventDefault();
+      const captureTarget = draggableButton ?? (isDraggableLink && targetElement ? targetElement : event.currentTarget);
+      captureTarget.setPointerCapture(event.pointerId);
       setIsDragging(true);
     },
     onPointerMove(event) {
       const pointer = activePointer.current;
       if (!pointer || pointer.id !== event.pointerId) return;
 
-      const deltaX = event.clientX - pointer.clientX;
-      pointer.clientX = event.clientX;
-      pointer.inlineScroll += isRtl ? deltaX : -deltaX;
+      const totalDeltaX = event.clientX - pointer.startX;
+      if (!pointer.moved && Math.abs(totalDeltaX) < 8) return;
+      pointer.moved = true;
+      // Inline progression follows the reading direction: moving right advances
+      // an RTL carousel, while moving left advances an LTR carousel. Browser
+      // scrollLeft differences are handled by the normalization helpers below.
+      const inlineScroll = pointer.startScroll + (isRtl ? totalDeltaX : -totalDeltaX);
       event.preventDefault();
 
-      // RTL follows the requested gesture: moving the pointer right reveals the next inline-start sequence.
       // The browser-specific scrollLeft model is normalized only at this boundary.
-      setInlineScrollPosition(event.currentTarget, pointer.inlineScroll, isRtl);
+      setInlineScrollPosition(event.currentTarget, inlineScroll, isRtl);
     },
     onPointerUp(event) {
+      if (activePointer.current?.id === event.pointerId && activePointer.current.moved) cancelNextClick.current = true;
       stopDragging(event.pointerId);
     },
     onPointerCancel(event) {
@@ -141,6 +156,12 @@ export function useHorizontalDrag(isRtl: boolean) {
     },
     onLostPointerCapture(event) {
       stopDragging(event.pointerId);
+    },
+    onClickCapture(event) {
+      if (!cancelNextClick.current) return;
+      cancelNextClick.current = false;
+      event.preventDefault();
+      event.stopPropagation();
     },
   };
 

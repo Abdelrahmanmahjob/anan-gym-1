@@ -3,6 +3,7 @@ import path from "node:path";
 import Image from "next/image";
 import type { AppLocale } from "@/i18n/routing";
 import { Logo } from "@/components/design-system/logo";
+import { BackToTopButton } from "./back-to-top-button";
 import styles from "./site-footer.module.css";
 
 const brandMark = "/brand/anan-gym-mark.svg";
@@ -20,6 +21,16 @@ const paymentMethods = [
   { id: "apple-pay", image: "/images/shared/footer/payment-apple-pay.svg" },
 ] as const;
 
+const exploreLinks = [
+  { href: "/about", en: "Our Story", ar: "قصتنا" },
+  { href: "/services", en: "Our Services", ar: "خدماتنا" },
+  { href: "/blog", en: "Our Blogs", ar: "مدونتنا" },
+  { href: "/trainers", en: "Meet the Team", ar: "تعرف على الفريق" },
+  { href: "/plans", en: "Membership Plans", ar: "خطط العضوية" },
+  { href: "/terms", en: "Terms & Conditions", ar: "الشروط والأحكام" },
+  { href: "/privacy", en: "Privacy Policy", ar: "سياسة الخصوصية" },
+] as const;
+
 const copy = {
   en: {
     description: "A gym built around how you move. Riyadh.",
@@ -30,8 +41,6 @@ const copy = {
     email: "hello@anansustainability.sa",
     whatsapp: "WhatsApp us",
     explore: "EXPLORE",
-    links: ["Classes", "Trainers", "Plans", "FAQ"],
-    legal: ["Terms & Conditions", "Privacy Policy"],
     copyright: "© 2026 Anan Sustainability. All rights reserved.",
     top: "Back to top",
   },
@@ -44,8 +53,6 @@ const copy = {
     email: "hello@anansustainability.sa",
     whatsapp: "راسلنا على واتساب",
     explore: "استكشف",
-    links: ["الكلاسات", "المدربون", "الباقات", "الأسئلة الشائعة"],
-    legal: ["الشروط والأحكام", "سياسة الخصوصية"],
     copyright: "© 2026 Anan Sustainability. جميع الحقوق محفوظة.",
     top: "العودة إلى الأعلى",
   },
@@ -102,14 +109,11 @@ export function SiteFooter({ locale }: { locale: AppLocale }) {
 
         <nav aria-label={isArabic ? "استكشف" : "Explore"} className={`${styles.column} ${styles.explore}`}>
           <h2>{text.explore}</h2>
-          {text.links.map((label, index) => {
-            const anchors = ["classes", "trainers", "plans", "faq"];
-            return <a href={`${homePath}#${anchors[index]}`} key={label}>{label}</a>;
-          })}
+          {exploreLinks.map((link) => <a href={`${homePath}${link.href}`} key={link.href}>{link[locale]}</a>)}
         </nav>
       </div>
 
-      <a aria-label={text.top} className={styles.backToTop} href="#top">↑</a>
+      <BackToTopButton className={styles.backToTop} label={text.top} />
 
       <div className={styles.bottomRow}>
         <p className={styles.copyright}>{text.copyright}</p>
@@ -120,7 +124,7 @@ export function SiteFooter({ locale }: { locale: AppLocale }) {
           })}
         </div>
         <div className={styles.legalLinks}>
-          {text.legal.map((label) => <span key={label}>{label}</span>)}
+          {exploreLinks.slice(-2).map((link) => <a href={`${homePath}${link.href}`} key={link.href}>{link[locale]}</a>)}
         </div>
       </div>
     </footer>

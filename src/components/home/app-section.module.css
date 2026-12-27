@@ -64,10 +64,6 @@
   color: var(--accent-lime);
 }
 
-.headingTransparent {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--accent-on-blue);
-}
 .desktopHeading,
 .mobileHeading {
   display: flex;

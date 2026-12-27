@@ -13,6 +13,7 @@ import {
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { GlobalCTA } from "@/components/layout/global-cta";
+import { RouteGlobalCTA } from "@/components/layout/route-global-cta";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -99,7 +100,7 @@ export default async function LocaleLayout({
           <NextIntlClientProvider>
             <Navbar />
             {children}
-            <GlobalCTA locale={locale} />
+            <RouteGlobalCTA><GlobalCTA locale={locale} /></RouteGlobalCTA>
             <SiteFooter locale={locale} />
           </NextIntlClientProvider>
         </ThemeProvider>

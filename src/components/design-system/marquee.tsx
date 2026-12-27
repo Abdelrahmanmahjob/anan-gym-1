@@ -4,6 +4,7 @@ type MarqueeProps = {
   locale: AppLocale;
   frame?: "A" | "B";
   className?: string;
+  variant?: "default" | "about";
 };
 
 const copy = {
@@ -36,7 +37,7 @@ function Cycle({ items, separator }: { items: string[]; separator: string }) {
   );
 }
 
-export function Marquee({ locale, frame = "A", className }: MarqueeProps) {
+export function Marquee({ locale, frame = "A", className, variant = "default" }: MarqueeProps) {
   const content = copy[locale];
 
   return (
@@ -44,19 +45,21 @@ export function Marquee({ locale, frame = "A", className }: MarqueeProps) {
       aria-label={content.label}
       className={["c1-marquee", className].filter(Boolean).join(" ")}
       data-frame={frame}
+      data-variant={variant}
       dir={locale === "ar" ? "rtl" : "ltr"}
       role="group"
     >
-      <div aria-hidden="true" className="c1-marquee__band c1-marquee__band--blue">
+      {variant === "default" && <div aria-hidden="true" className="c1-marquee__band c1-marquee__band--blue">
         <div className="c1-marquee__track c1-marquee__track--blue">
           <Cycle items={content.blue} separator="" />
           <Cycle items={content.blue} separator="" />
         </div>
-      </div>
+      </div>}
       <div aria-hidden="true" className="c1-marquee__band c1-marquee__band--lime">
         <div className="c1-marquee__track c1-marquee__track--lime">
           <Cycle items={content.lime} separator="✦" />
           <Cycle items={content.lime} separator="✦" />
+          {variant === "about" && <><Cycle items={content.lime} separator="✦" /><Cycle items={content.lime} separator="✦" /></>}
         </div>
       </div>
     </div>

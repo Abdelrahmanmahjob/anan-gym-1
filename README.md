@@ -1,13 +1,13 @@
 # ANAN Gym
 
-ANAN Gym's C1-only design-system foundation. No marketing page or composed website navigation has been implemented yet.
+ANAN Gym marketing website built from official Concept 1 (C1) in Figma, with English (LTR) and Arabic (RTL) support and independent Dark/Light themes. The C1 Design System, Navbar, and Home page are implemented.
 
-## Project notes
+## Authoritative project documents
 
-- Read [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) for verified C1 tokens and components.
-- Read [DESIGN_REFERENCES.md](./DESIGN_REFERENCES.md) for the Figma node sources.
-- Read [ASSETS_NEEDED.md](./ASSETS_NEEDED.md) before adding project imagery or brand artwork.
-- Read [PROJECT_PROGRESS.md](./PROJECT_PROGRESS.md) before starting the next approved task.
+- [AGENTS.md](./AGENTS.md) — the complete operating manual: project architecture, Researcher/Implementer roles, research and implementation workflows, owner-question protocol, RTL/responsive/accessibility/performance/verification rules, asset ownership, and project safety rules.
+- [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) — the verified C1 visual source of truth: tokens, typography, spacing/layout, components, section references, theme rules, EN/AR RTL rules, asset inventory, implementation bindings, and unresolved design decisions.
+
+Section-specific research handoffs live at `research/<page>/<section>.md` when a section is prepared for implementation. No other generic project-status or reference documents are maintained.
 
 ## Local development
 
@@ -16,4 +16,4 @@ npm install
 npm run dev
 ```
 
-The routes are prepared for `/en` and `/ar`. Locale route content is intentionally not included in this foundation phase.
+Routes are prepared for `/en` and `/ar`.

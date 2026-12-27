@@ -1,0 +1,57 @@
+.section { background: var(--bg-surface); padding: 120px clamp(40px, 5.55vw, 80px); }
+.inner { max-width: 1280px; margin-inline: auto; display: flex; flex-direction: column; gap: 56px; }
+.header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.heading { flex: 0 1 640px; display: flex; flex-direction: column; gap: 14px; }
+.eyebrow, .title, .subtext, .cardCopy h3, .cardCopy p { margin: 0; }
+.eyebrow { color: var(--accent-text); font: 500 13px/1.5 var(--font-label-family); letter-spacing: .16em; }
+.title { font: italic 900 clamp(40px, 4vw, 52px)/.92 var(--font-display-family); }
+.title span { display: block; }
+.title span:last-child { color: var(--accent-text); }
+.subtext { color: var(--text-secondary); font-size: 17px; }
+.viewport { min-width: 0; }
+.viewport:focus-visible { outline: 2px solid var(--accent-lime); outline-offset: 4px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 0; margin: 0; list-style: none; }
+.card { min-width: 0; min-height: 340px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 30px; border: 1px solid var(--border-subtle); border-radius: 28px; background: var(--bg-elevated); }
+.cardTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.icon { display: grid; place-items: center; flex: 0 0 52px; height: 52px; border-radius: 14px; background: var(--accent-lime); color: var(--accent-on-lime); font-size: 21.84px; font-weight: 700; line-height: 1; }
+.eye, .instagram { display: block; width: 18px; height: 18px; background: currentColor; mask: center / contain no-repeat; }
+.eye { mask-image: url("/icons/about/eye.svg"); color: var(--text-muted); }
+.instagram { mask-image: url("/icons/about/instagram.svg"); color: var(--text-primary); }
+.number { font: italic 900 56px/1 var(--font-display-family); color: transparent; -webkit-text-stroke: 1px var(--border-strong); }
+.cardCopy { display: flex; flex-direction: column; gap: 8px; }
+.cardCopy h3 { font: italic 900 26px/1.1 var(--font-display-family); }
+.cardCopy p { color: var(--text-secondary); font-size: 15px; line-height: 1.5; }
+.card:first-child { background: var(--accent-lime); border-color: transparent; color: var(--accent-on-lime); }
+.card:first-child .icon { background: var(--accent-on-lime); }
+.card:first-child .number { color: var(--accent-on-lime); -webkit-text-stroke: 0; }
+.card:first-child p { color: var(--accent-on-lime); }
+:global(html[lang="ar"]) .title, :global(html[lang="ar"]) .number,
+:global(html[lang="ar"]) .cardCopy h3 { font-style: normal; }
+:global(html[lang="ar"]) .title { line-height: 1.25; }
+:global(html[lang="ar"]) .eyebrow { letter-spacing: 0; line-height: 1.65; }
+:global(html[lang="ar"]) .subtext, :global(html[lang="ar"]) .cardCopy p { line-height: 1.65; }
+@media (max-width: 1023px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { min-height: 260px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cards { gap: 16px; }
+  .card { padding: clamp(20px, 2vw, 26px); }
+  .cardCopy h3 { font-size: clamp(21px, 2vw, 24px); }
+}
+@media (max-width: 767px) {
+  .section { padding: 64px clamp(16px, 5.13vw, 20px); }
+  .inner { gap: 28px; }
+  .header { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .heading { flex: none; }
+  .title { font-size: 32px; }
+  .subtext { font-size: 15px; }
+  .viewport { overflow-x: auto; scrollbar-width: none; touch-action: pan-y; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; }
+  .viewport::-webkit-scrollbar { display: none; }
+  .viewport[data-dragging="true"] { cursor: grabbing; user-select: none; scroll-snap-type: none; }
+  .cards { display: flex; gap: 14px; width: max-content; padding-block: 2px; }
+  .card { flex: 0 0 276px; width: 276px; min-height: 200px; padding: 24px; gap: 14px; justify-content: flex-start; scroll-snap-align: start; }
+  .number { font-size: 40px; }
+  .cardCopy { gap: 8px; }
+  .cardCopy h3 { font-size: 22px; }
+}

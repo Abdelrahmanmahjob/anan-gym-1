@@ -1,0 +1,322 @@
+.section {
+  background: var(--bg-surface);
+  padding: 120px 0 108px;
+}
+.inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 0px;
+}
+.header {
+  min-height: 132px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+}
+.headingBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 0 1 640px;
+}
+.eyebrow,
+.title,
+.intro p {
+  margin: 0;
+}
+.eyebrow {
+  color: var(--accent-text);
+  font: 500 13px/1.5 var(--font-label-family);
+  letter-spacing: 0.16em;
+}
+.title {
+  font: italic 900 52px/0.92 var(--font-display-family);
+}
+.title span {
+  display: block;
+}
+.title span:last-child {
+  color: var(--accent-text);
+}
+.intro {
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.moreButton {
+  padding: 16px 26px;
+  min-height: 62px;
+  gap: 10px;
+  border: 1.5px solid var(--text-primary);
+}
+.moreButton :global(.c1-button__label) {
+  line-height: 1.5;
+  font-size: 16px;
+}
+.carousel {
+  position: relative;
+  height: 600px;
+  margin-top: 56px;
+}
+.viewport {
+  height: 560px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 80px;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+.viewport[data-dragging="true"] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.viewport:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -4px;
+}
+.track {
+  display: flex;
+  width: max-content;
+  gap: 28px;
+  padding: 20px 80px 0;
+}
+.card {
+  position: relative;
+  flex: 0 0 408px;
+  height: 520px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 24px;
+  background: var(--bg-elevated);
+  color: #fcfcfc;
+  scroll-snap-align: start;
+}
+.card:nth-child(2) {
+  background: var(--accent-blue);
+}
+.photo {
+  object-fit: cover;
+  object-position: center top;
+  z-index: -2;
+}
+.shade {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 240px;
+  background: linear-gradient(180deg, #0c0c0c00 0%, #0c0c0ceb 100%);
+  pointer-events: none;
+}
+.experience {
+  position: absolute;
+  inset-block-start: 28px;
+  inset-inline-start: 28px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-lime);
+  color: var(--accent-on-lime);
+  font: 500 12px/1.2 var(--font-label-family);
+  letter-spacing: 0.14em;
+}
+.cardCopy {
+  position: absolute;
+  inset-inline: 28px;
+  inset-block-end: 28px;
+}
+.name {
+  margin: 0 0 12px;
+  color: #fcfcfc;
+  font: italic 900 34px/1 var(--font-display-family);
+  white-space: nowrap;
+}
+.role {
+  margin: 0;
+  color: #ccc;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.dots {
+  position: absolute;
+  inset-block-start: 576px;
+  inset-inline-start: 80px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition:
+    width 180ms ease,
+    background-color 180ms ease;
+}
+.dot[data-active="true"] {
+  flex-basis: 24px;
+  width: 24px;
+  background: var(--accent-text);
+}
+.dots .dot:nth-child(n + 4) {
+  display: none;
+}
+:global(html[lang="ar"]) .header {
+  min-height: 165px;
+}
+:global(html[lang="ar"]) .headingBlock {
+  order: 1;
+}
+:global(html[lang="ar"]) .intro {
+  order: 2;
+  align-items: flex-start;
+  text-align: start;
+}
+:global(html[lang="ar"]) .eyebrow {
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+:global(html[lang="ar"]) .title {
+  font-style: normal;
+  line-height: 1.25;
+}
+:global(html[lang="ar"]) .intro p {
+  line-height: 1.65;
+}
+:global(html[lang="ar"]) .name {
+  font: 900 25px/1.18 var(--font-display-family);
+  text-align: end;
+}
+:global(html[lang="ar"]) .experience {
+  letter-spacing: 0;
+}
+:global(html[lang="ar"]) .cardCopy {
+  direction: rtl;
+  text-align: right;
+}
+:global(html[lang="ar"]) .name,
+:global(html[lang="ar"]) .role {
+  text-align: right;
+}
+@media (max-width: 1100px) and (min-width: 768px) {
+  .inner {
+    padding-inline: 40px;
+  }
+  .track {
+    padding-inline: 40px;
+  }
+  .dots {
+    inset-inline-start: 40px;
+  }
+  :global(html[lang="ar"]) .dots {
+    inset-inline-start: auto;
+    inset-inline-end: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .section {
+    padding: 64px 0 62px;
+  }
+  .inner {
+    padding-inline: 20px;
+  }
+  .header {
+    min-height: 218px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .headingBlock {
+    flex: none;
+    gap: 14px;
+  }
+  .title {
+    font-size: 32px;
+  }
+  .intro {
+    width: 100%;
+    gap: 18px;
+    font-size: 15px;
+  }
+  .carousel {
+    height: 436px;
+    margin-top: 28px;
+  }
+  .viewport {
+    height: 400px;
+    scroll-padding-inline: 24px;
+  }
+  .track {
+    gap: 12px;
+    padding: 20px 24px 0;
+  }
+  .card {
+    flex-basis: 260px;
+    width: 260px;
+    height: 360px;
+    border-radius: 18px;
+  }
+  .shade {
+    height: 160px;
+    background: linear-gradient(180deg, #0c0c0c00 0%, #0c0c0cf2 100%);
+  }
+  .experience {
+    display: none;
+  }
+  .cardCopy {
+    inset-inline: 18px;
+    inset-block-end: 22px;
+  }
+  .name {
+    margin-bottom: 6px;
+    font-size: 24px;
+  }
+  .role {
+    font-size: 13px;
+  }
+  .dots {
+    inset-block-start: 412px;
+    inset-inline-start: 24px;
+  }
+  .dots .dot:nth-child(n + 4) {
+    display: inline-block;
+  }
+  :global(html[lang="ar"]) .header {
+    min-height: 223px;
+  }
+  :global(html[lang="ar"]) .headingBlock {
+    order: 1;
+  }
+  :global(html[lang="ar"]) .intro {
+    order: 2;
+  }
+  :global(html[lang="ar"]) .name {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
+  .viewport {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+}

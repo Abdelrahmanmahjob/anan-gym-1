@@ -1,0 +1,53 @@
+.section { background: var(--bg-base); color: var(--text-primary); overflow: clip; padding: 120px clamp(40px, 5.55vw, 80px); }
+.inner { margin-inline: auto; max-width: 1280px; }
+.header { margin-bottom: 56px; }
+.eyebrow { color: var(--accent-text); font: 500 13px/1.5 var(--font-label-family); letter-spacing: .16em; margin: 0 0 14px; }
+.title { font: italic 900 clamp(40px, 3.62vw, 52px)/.92 var(--font-display-family); margin: 0; }
+.title span { display: block; }
+.title span:last-child { color: var(--accent-text); }
+.viewport { cursor: grab; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-y; }
+.viewport::-webkit-scrollbar { display: none; }
+.viewport[data-dragging="true"] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.track { --card-width: 408px; display: flex; gap: 28px; padding-inline-end: max(0px, calc(100% - var(--card-width))); width: max-content; }
+.card { background: var(--bg-elevated); border-radius: 24px; color: #fcfcfc; flex: 0 0 var(--card-width); height: 520px; isolation: isolate; overflow: hidden; position: relative; scroll-snap-align: start; }
+.photo { object-fit: cover; object-position: center top; pointer-events: none; z-index: -2; }
+.shade { background: linear-gradient(180deg, transparent 48%, rgb(12 12 12 / 94%) 100%); inset: 0; pointer-events: none; position: absolute; z-index: -1; }
+.badge { align-items: center; background: var(--accent-lime); border-radius: 999px; color: var(--accent-on-lime); display: inline-flex; font: 500 12px/1.5 var(--font-label-family); inset-block-start: 28px; inset-inline-start: 28px; letter-spacing: .1em; padding: 4px 12px; position: absolute; }
+.cardCopy { inset-block-end: 28px; inset-inline: 28px; position: absolute; }
+.cardCopy h3 { font: italic 900 34px/1 var(--font-display-family); margin: 0 0 12px; }
+.cardCopy p { color: #ccc; font: 400 16px/1.5 var(--font-body-family); margin: 0; }
+.dots { align-items: center; display: flex; gap: 6px; margin-top: 28px; }
+.dot { background: var(--border-strong); border: 0; border-radius: 4px; cursor: pointer; height: 8px; padding: 0; position: relative; transition: width 200ms ease, background-color 200ms ease; width: 8px; }
+.dot::after { content: ""; inset: -12px -3px; position: absolute; }
+.dot[aria-pressed="true"] { background: var(--accent-lime); width: 24px; }
+.dot:focus-visible, .viewport:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+:global(html[lang="ar"]) .eyebrow { letter-spacing: 0; line-height: 1.65; }
+:global(html[lang="ar"]) .title { font-style: normal; line-height: 1.25; }
+:global(html[lang="ar"]) .badge { letter-spacing: 0; }
+:global(html[lang="ar"]) .cardCopy h3 { font-size: 25px; font-style: normal; line-height: 1.18; }
+@media (prefers-reduced-motion: no-preference) {
+  .header { animation: header-in 600ms cubic-bezier(.2,.7,.2,1) both; }
+  .card { animation: card-in 650ms cubic-bezier(.2,.7,.2,1) both; }
+  .card:nth-child(2) { animation-delay: 70ms; }
+  .card:nth-child(3) { animation-delay: 140ms; }
+  .card:nth-child(4) { animation-delay: 210ms; }
+  .card:nth-child(5) { animation-delay: 280ms; }
+}
+@keyframes header-in { from { opacity: .4; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes card-in { from { opacity: .4; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1099px) {
+  .section { padding: 80px 40px; }
+  .header { margin-bottom: 40px; }
+}
+@media (max-width: 767px) {
+  .section { padding: 64px 20px; }
+  .header { margin-bottom: 28px; }
+  .title { font-size: clamp(28px, 8.2vw, 32px); }
+  .track { --card-width: min(260px, calc(100vw - 40px)); gap: 12px; }
+  .card { border-radius: 18px; height: 360px; }
+  .badge { inset-block-start: 18px; inset-inline-start: 18px; }
+  .cardCopy { inset-block-end: 20px; inset-inline: 18px; }
+  .cardCopy h3 { font-size: 25px; margin-bottom: 6px; }
+  .dots { margin-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .dot { transition: none; } }

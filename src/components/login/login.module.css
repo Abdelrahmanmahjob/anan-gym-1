@@ -1,0 +1,428 @@
+.hero,
+.formSection {
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+.heroFrame {
+  position: relative;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 64px clamp(40px, 5.55vw, 80px) 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.eyebrow,
+.title,
+.vertical,
+.panelIntro p,
+.panelIntro h2,
+.mobileIntro p,
+.mobileIntro h2,
+.cardTitle {
+  margin: 0;
+}
+.eyebrow {
+  color: var(--accent-text);
+  font: 500 13px/1.5 var(--font-label-family);
+  letter-spacing: 0.16em;
+}
+.title {
+  font: italic 900 80px/0.92 var(--font-display-family);
+}
+.title span {
+  display: block;
+}
+
+.filled {
+  color: var(--accent-text);
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.breadcrumb a,
+.backPill,
+.backMobile {
+  text-decoration: none;
+}
+.breadcrumb [aria-current],
+.breadcrumb a:hover {
+  color: var(--text-primary);
+}
+.vertical {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  rotate: 180deg;
+  translate: 0 -50%;
+  color: var(--text-muted);
+  font: 500 12px/1.5 var(--font-label-family);
+  letter-spacing: 0.2em;
+}
+.heroFrame > .eyebrow,
+.title span,
+.breadcrumb {
+  animation: enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.heroFrame > .eyebrow {
+  animation-delay: 0.15s;
+}
+.title span:first-child {
+  animation-delay: 0.23s;
+}
+.title span:last-child {
+  animation-delay: 0.31s;
+}
+.breadcrumb {
+  animation-delay: 0.39s;
+}
+.vertical {
+  animation: fade 0.6s 0.47s both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.formSection {
+  padding: 64px clamp(40px, 5.55vw, 80px) 80px;
+}
+.formLayout {
+  max-width: 1280px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 560fr) minmax(0, 672fr);
+  gap: 48px;
+  align-items: stretch;
+}
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 640px;
+  border-radius: 32px;
+  background: #080808;
+  color: #fcfcfc;
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+}
+.panelImage {
+  object-fit: cover;
+  z-index: -2;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.2), rgba(8, 8, 8, 0.95));
+}
+.panelIntro,
+.mobileIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.panelIntro .eyebrow {
+  color: #d4ff30;
+}
+.panelIntro h2 {
+  font: italic 900 48px/0.92 var(--font-display-family);
+}
+.panelIntro > p:not(.eyebrow) {
+  color: #d9d9d9;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.backPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  padding: 14px 22px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.backPill:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.card {
+  min-width: 0;
+  min-height: 640px;
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-radius: 32px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  animation: fade 0.45s ease-out both;
+}
+.cardTitle {
+  font: italic 900 30px/0.92 var(--font-display-family);
+}
+.mobileIntro,
+.backMobile {
+  display: none;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 55px;
+  padding: 15px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font: 400 15px/1.5 var(--font-body-family);
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.field input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+.field input:hover {
+  border-color: var(--text-muted);
+}
+.field input:focus {
+  border-color: var(--accent-text);
+}
+.field input[aria-invalid="true"] {
+  border-color: var(--text-primary);
+}
+.passwordWrap {
+  position: relative;
+}
+.passwordWrap input {
+  padding-inline-end: 58px;
+}
+.eye {
+  position: absolute;
+  inset-inline-end: 6px;
+  inset-block: 6px;
+  width: 43px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.eye:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+.options,
+.signup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.options {
+  justify-content: space-between;
+}
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.remember input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  cursor: pointer;
+}
+.remember input:checked {
+  background: var(--accent-lime);
+  border-color: var(--accent-lime);
+}
+.remember input:checked::after {
+  content: "✓";
+  color: var(--accent-on-lime);
+  font: 700 13px/1 sans-serif;
+}
+.options a,
+.signup a {
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.options a:hover,
+.signup a:hover,
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+.submit {
+  width: 100%;
+  justify-content: center;
+}
+.signup {
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+.error,
+.status {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgb(248, 92, 92);
+}
+.error {
+  font-weight: 600;
+}
+.error::before {
+  content: "⚠ ";
+}
+.status:empty {
+  display: none;
+}
+.card :is(a, button, input):focus-visible,
+.backPill:focus-visible,
+.backMobile:focus-visible,
+.breadcrumb a:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+:global(html[lang="ar"]) .eyebrow,
+:global(html[lang="ar"]) .vertical {
+  letter-spacing: 0;
+}
+:global(html[lang="ar"]) .title,
+:global(html[lang="ar"]) .panelIntro h2,
+:global(html[lang="ar"]) .cardTitle,
+:global(html[lang="ar"]) .mobileIntro h2 {
+  font-family: var(--font-display-family);
+  font-style: normal;
+  line-height: 1.25;
+}
+:global(html[lang="ar"]) .field input {
+  height: 57px;
+}
+:global(html[lang="ar"]) .panelIntro h2 {
+  font-size: 48px;
+}
+:global(html[lang="ar"]) .cardTitle {
+  font-size: 30px;
+}
+:global(html[lang="ar"]) .vertical {
+  right: auto;
+  left: 22px;
+}
+@media (max-width: 900px) {
+  .heroFrame {
+    padding: 28px 20px 40px;
+    gap: 18px;
+  }
+  .title {
+    font-size: 44px;
+  }
+  .outline {
+    -webkit-text-stroke-width: 1px;
+  }
+  .vertical,
+  .panel,
+  .cardTitle {
+    display: none;
+  }
+  .formSection {
+    padding: 8px 20px 64px;
+  }
+  .formLayout {
+    display: block;
+  }
+  .card {
+    min-height: 0;
+    padding: 22px;
+    gap: 16px;
+  }
+  .mobileIntro {
+    display: flex;
+  }
+  .mobileIntro h2 {
+    font: italic 900 28px/0.92 var(--font-display-family);
+  }
+  .mobileIntro > p:not(.eyebrow) {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  :global(html[lang="ar"]) .mobileIntro h2 {
+    font-size: 28px;
+  }
+  .backMobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-block-start: 28px;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .backMobile:hover {
+    text-decoration: underline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroFrame > .eyebrow,
+  .title span,
+  .breadcrumb,
+  .vertical,
+  .card {
+    animation: none;
+  }
+  .field input {
+    transition: none;
+  }
+}

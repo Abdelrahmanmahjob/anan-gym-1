@@ -1,0 +1,215 @@
+.hero {
+  background: var(--bg-base);
+  overflow: clip;
+}
+.frame {
+  margin-inline: auto;
+  max-width: 1440px;
+  padding: 64px clamp(40px, 5.55vw, 80px) 80px;
+  position: relative;
+}
+.row {
+  align-items: center;
+  display: grid;
+  gap: clamp(32px, 3.89vw, 56px);
+  grid-template-columns: minmax(0, 664fr) minmax(0, 560fr);
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.eyebrow,
+.title,
+.vertical {
+  margin: 0;
+}
+.eyebrow {
+  color: var(--accent-text);
+  font: 500 13px/1.5 var(--font-label-family);
+  letter-spacing: 0.16em;
+}
+.title {
+  font: italic 900 clamp(52px, 5.56vw, 80px)/0.92 var(--font-display-family);
+}
+.title span {
+  display: block;
+}
+.title span:last-child {
+  color: var(--accent-text);
+}
+.breadcrumb {
+  align-items: center;
+  color: var(--text-muted);
+  display: flex;
+  font: 500 14px/1.5 var(--font-body-family);
+  gap: 10px;
+}
+.breadcrumb a:hover,
+.breadcrumb [aria-current] {
+  color: var(--text-primary);
+}
+.visual {
+  aspect-ratio: 560 / 440;
+  min-width: 0;
+  position: relative;
+}
+.photo {
+  border-radius: 28px;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  position: absolute;
+}
+.photo img {
+  object-fit: cover;
+}
+.photo::after {
+  background: var(--accent-lime);
+  content: "";
+  inset: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  position: absolute;
+}
+.tag {
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  bottom: 31px;
+  display: flex;
+  gap: 10px;
+  inset-inline-start: -36px;
+  padding: 12px 16px;
+  position: absolute;
+}
+.icon {
+  background: var(--accent-lime);
+  border-radius: 10px;
+  color: var(--accent-on-lime);
+  display: grid;
+  flex: 0 0 32px;
+  font: 700 14px/1 var(--font-body-family);
+  height: 32px;
+  place-items: center;
+}
+.tag strong,
+.tag small {
+  display: block;
+  white-space: nowrap;
+}
+.tag strong {
+  font: italic 900 20px/1.1 var(--font-display-family);
+}
+.tag small {
+  color: var(--text-muted);
+  font: 500 11px/1.5 var(--font-label-family);
+  letter-spacing: 0.1em;
+}
+.vertical {
+  bottom: 0;
+  color: var(--text-muted);
+  font: 500 12px/1.5 var(--font-label-family);
+  inset-inline-end: 12px;
+  letter-spacing: 0.2em;
+  position: absolute;
+  transform: rotate(90deg);
+  transform-origin: bottom right;
+  white-space: nowrap;
+}
+:global(html[lang="ar"]) .title {
+  font-style: normal;
+  line-height: 1.25;
+}
+:global(html[lang="ar"]) .outline {
+  -webkit-text-stroke-width: 0.75px;
+}
+:global(html[lang="ar"]) .eyebrow,
+:global(html[lang="ar"]) .tag small {
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+:global(html[lang="ar"]) .tag strong {
+  font-style: normal;
+}
+:global(html[lang="ar"]) .vertical {
+  inset-inline-end: auto;
+  inset-inline-start: 12px;
+  letter-spacing: 0;
+  line-height: 1.65;
+  transform-origin: bottom left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy,
+  .visual {
+    animation: enter 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .visual {
+    animation-delay: 120ms;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0.3;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1099px) {
+  .frame {
+    max-width: 800px;
+    padding: 48px 40px 64px;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .copy {
+    gap: 18px;
+  }
+  .title {
+    font-size: clamp(48px, 6vw, 64px);
+  }
+  .visual {
+    justify-self: center;
+    max-width: 560px;
+    width: 100%;
+  }
+  .tag {
+    bottom: 16px;
+    inset-inline-start: 20px;
+  }
+  .vertical {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .frame {
+    padding: 28px 20px 40px;
+  }
+  .title {
+    font-size: clamp(36px, 11.28vw, 44px);
+  }
+  .outline {
+    -webkit-text-stroke-width: 1px;
+  }
+  :global(html[lang="ar"]) .outline {
+    -webkit-text-stroke-width: 0.5px;
+  }
+  .visual {
+    aspect-ratio: 350 / 240;
+    max-width: none;
+  }
+  .photo {
+    border-radius: 20px;
+  }
+  .tag {
+    bottom: 11px;
+    inset-inline-start: 16px;
+  }
+}

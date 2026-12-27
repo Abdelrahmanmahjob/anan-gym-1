@@ -1,0 +1,37 @@
+.section { background: var(--bg-surface); color: var(--text-primary); padding: 120px 80px; }
+.inner { max-width: 1280px; margin-inline: auto; }
+.header { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 56px; }
+.eyebrow, .title, .description, .cardTitle, .price, .feature { margin: 0; }
+.eyebrow { margin-bottom: 14px; color: var(--accent-text); font: 500 13px/1.5 var(--font-label-family); letter-spacing: .16em; }
+.title { font: italic 900 52px/.92 var(--font-display-family); }
+.title span { display: block; }
+.title span + span { color: var(--accent-text); }
+.description { max-width: 440px; color: var(--text-secondary); font: 400 17px/1.5 var(--font-body-family); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.card { display: flex; min-width: 0; flex-direction: column; gap: 24px; padding: 40px; border: 1px solid var(--border-subtle); border-radius: 28px; background: var(--bg-elevated); }
+.card[data-featured="true"] { border-color: transparent; background: var(--accent-lime); color: var(--accent-on-lime); }
+.cardTitle { font: italic 900 30px/1.05 var(--font-display-family); }
+.price { display: flex; align-items: baseline; gap: 8px; color: var(--text-primary); font: 900 72px/1 var(--font-display-family); }
+.price span { color: var(--text-muted); font: 400 15px/1.5 var(--font-body-family); }
+.riyal { align-self: center; flex: none; width: 23px; height: 23px; filter: brightness(0) invert(1); }
+.divider { height: 1px; background: var(--border-subtle); }
+.feature { display: flex; align-items: flex-start; gap: 12px; color: var(--text-secondary); font: 400 15px/1.5 var(--font-body-family); }
+.feature > span { color: var(--accent-text); font-weight: 700; }
+.enquire { display: flex; min-height: 56px; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; background: var(--accent-lime); color: var(--accent-on-lime); font: 700 16px/1.5 var(--font-body-family); }
+.card[data-featured="true"] .price, .card[data-featured="true"] .feature, .card[data-featured="true"] .feature > span { color: var(--accent-on-lime); }
+.card[data-featured="true"] .price span { color: var(--accent-on-lime); }
+.card[data-featured="true"] .riyal { filter: brightness(0); }
+:global(html[data-theme="light"]) .card:first-child .riyal { filter: brightness(0); }
+.card[data-featured="true"] .divider { background: rgb(13 13 13 / 20%); }
+.card[data-featured="true"] .enquire { background: var(--bg-base); color: var(--text-primary); }
+:global(html[lang="ar"]) .header { direction: rtl; }
+:global(html[lang="ar"]) .eyebrow { letter-spacing: 0; line-height: 1.65; }
+:global(html[lang="ar"]) .title { font-style: normal; line-height: 1.25; }
+:global(html[lang="ar"]) .description, :global(html[lang="ar"]) .feature, :global(html[lang="ar"]) .price span { font-family: var(--font-label-family); line-height: 1.65; }
+:global(html[lang="ar"]) .cardTitle { font-family: var(--font-display-family); font-style: normal; }
+:global(html[lang="ar"]) .enquire { font-family: var(--font-label-family); }
+@media (max-width: 1100px) { .section { padding-inline: 40px; } .header { gap: 28px; } .card { padding: 30px; } }
+@media (max-width: 767px) { .section { padding: 64px 20px; } .header { display: block; margin-bottom: 28px; } .description { margin-top: 20px; font-size: 15px; } .title { font-size: 32px; } .grid { grid-template-columns: 1fr; gap: 16px; } .card { gap: 18px; padding: 26px; border-radius: 24px; } .cardTitle { font-size: 24px; } .price { font-size: 56px; } .riyal { width: 19px; height: 19px; } }
+@media (prefers-reduced-motion: no-preference) { .card { animation: package-rise 650ms ease-out both; } .card:nth-child(2) { animation-delay: 100ms; } .enquire { transition: transform 180ms ease; } .enquire:hover { transform: translateY(-2px); } }
+@keyframes package-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .enquire { animation: none; transition: none; } }
