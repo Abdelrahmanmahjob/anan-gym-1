@@ -7,6 +7,14 @@
   position: relative;
 }
 
+.stage {
+  position: relative;
+  max-width: 1440px;
+  margin-inline: auto;
+  min-height: inherit;
+  height: 100%;
+}
+
 .gridLines {
   background: repeating-linear-gradient(
     70deg,

@@ -6,6 +6,13 @@
   position: relative;
 }
 
+.stage {
+  position: relative;
+  max-width: 1440px;
+  height: 100%;
+  margin-inline: auto;
+}
+
 .headingGroup { left: 0; position: absolute; top: 0; }
 .eyebrow { color: var(--accent-text); font-family: var(--font-label-family); font-size: 14px; font-weight: 500; left: 80px; letter-spacing: 0.14em; margin: 0; position: absolute; top: 120px; white-space: nowrap; }
 .headingGroup h2 { color: var(--text-primary); display: flex; flex-direction: column; font-family: var(--font-display-family); font-size: 104px; font-style: var(--font-display-style, italic); font-weight: 900; left: 74px; letter-spacing: -0.04em; line-height: 0.88; margin: 0; position: absolute; text-transform: uppercase; top: 156px; }

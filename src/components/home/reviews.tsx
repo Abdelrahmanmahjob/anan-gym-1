@@ -13,6 +13,7 @@ export function Reviews({ locale }: { locale: AppLocale }) {
 
   return (
     <section aria-labelledby="reviews-title" className={styles.section} data-locale={locale} data-node-id={isArabic ? "34:415" : "26:118"} dir={isArabic ? "rtl" : "ltr"} id="reviews">
+      <div className={styles.stage}>
       <div className={styles.headingGroup}>
         <p className={styles.eyebrow}>{text.eyebrow}</p>
         <h2 id="reviews-title"><span>{text.first}</span><span>{text.second}</span></h2>
@@ -22,6 +23,7 @@ export function Reviews({ locale }: { locale: AppLocale }) {
         <span>{text.count}</span>
       </div>
       <ReviewsCarousel locale={locale} />
+      </div>
     </section>
   );
 }

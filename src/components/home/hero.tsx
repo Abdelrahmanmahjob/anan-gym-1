@@ -58,16 +58,18 @@ export function Hero({ locale }: HeroProps) {
       id="home-hero"
     >
       <div aria-hidden="true" className={styles.grid}>
-        {["23:29", "23:30", "23:31", "23:32", "23:33"].map(
-          (nodeId, index) => (
-            <span
-              className={styles.gridLine}
-              data-node-id={isArabic ? ["34:24", "34:23", "34:22", "34:21", "34:20"][index] : nodeId}
-              key={nodeId}
-              style={{ left: `${(index + 1) * (100 / 6)}%` }}
-            />
-          ),
-        )}
+        {["23:29", "23:30", "23:31", "23:32", "23:33"].map((nodeId, index) => (
+          <span
+            className={styles.gridLine}
+            data-node-id={
+              isArabic
+                ? ["34:24", "34:23", "34:22", "34:21", "34:20"][index]
+                : nodeId
+            }
+            key={nodeId}
+            style={{ left: `${(index + 1) * (100 / 6)}%` }}
+          />
+        ))}
       </div>
 
       {hasHeroImage ? (
@@ -113,9 +115,23 @@ export function Hero({ locale }: HeroProps) {
         <h1 className={styles.headline} id="home-hero-title">
           {content.lines.map((line, index) => (
             <span
-              className={index === 1 ? styles.outlineLine : index === 2 ? styles.accentLine : styles.solidLine}
-              data-node-id={isArabic ? ["34:31", "34:32", "34:33"][index] : ["23:40", "23:41", "23:42"][index]}
-              data-node-id-mobile={isArabic ? ["34:602", "34:603", "34:604"][index] : ["29:128", "29:129", "29:130"][index]}
+              className={
+                index === 1
+                  ? styles.outlineLine
+                  : index === 2
+                    ? styles.accentLine
+                    : styles.solidLine
+              }
+              data-node-id={
+                isArabic
+                  ? ["34:31", "34:32", "34:33"][index]
+                  : ["23:40", "23:41", "23:42"][index]
+              }
+              data-node-id-mobile={
+                isArabic
+                  ? ["34:602", "34:603", "34:604"][index]
+                  : ["29:128", "29:129", "29:130"][index]
+              }
               key={line}
             >
               {line}
@@ -133,6 +149,7 @@ export function Hero({ locale }: HeroProps) {
 
         <div className={styles.actions}>
           <Button
+            href="/register"
             className={`${styles.actionButton} ${styles.primaryButton}`}
             direction={isArabic ? "rtl" : "ltr"}
             label={content.primary}
@@ -148,11 +165,10 @@ export function Hero({ locale }: HeroProps) {
           />
         </div>
 
-        <p aria-hidden="true" className={styles.sideNote}>
-          {isArabic ? "تأسس 2026 · الرياض · من 5 ص إلى 1 ص" : "EST. 2026 · RIYADH · OPEN 5AM–1AM"}
-        </p>
-
-        <div aria-label={isArabic ? "إحصائيات ANAN" : "ANAN statistics"} className={styles.stats}>
+        <div
+          aria-label={isArabic ? "إحصائيات ANAN" : "ANAN statistics"}
+          className={styles.stats}
+        >
           {content.stats.map((stat) => (
             <div className={styles.stat} key={stat.label}>
               <span className={styles.statValue}>{stat.value}</span>
@@ -163,7 +179,9 @@ export function Hero({ locale }: HeroProps) {
       </div>
 
       <div aria-hidden="true" className={styles.slashes}>
-        <span /><span /><span />
+        <span />
+        <span />
+        <span />
       </div>
     </section>
   );

@@ -114,6 +114,7 @@ export function AppSection({ locale }: AppSectionProps) {
   return (
     <section aria-labelledby="app-title" className={styles.section} data-locale={locale} data-node-id={isArabic ? "34:330" : "26:33"} dir={isArabic ? "rtl" : "ltr"} id="app">
       <div aria-hidden="true" className={styles.gridLines} />
+      <div className={styles.stage}>
       <div className={styles.content}>
         <p className={styles.eyebrow}>{text.eyebrow}</p>
         <h2 className={styles.heading} id="app-title">
@@ -136,6 +137,7 @@ export function AppSection({ locale }: AppSectionProps) {
         <span><strong>{text.mealTitle}</strong><small>{text.mealMeta}</small></span>
       </div>
       <div aria-hidden="true" className={styles.bookedToast}>{text.classBooked}</div>
+      </div>
     </section>
   );
 }
