@@ -73,7 +73,7 @@ function AppPhone({ locale }: AppSectionProps) {
   const text = copy[locale];
 
   return (
-    <div aria-label={isArabic ? "واجهة تطبيق النادي" : "Gym app interface"} className={styles.phone} data-node-id={isArabic ? "34:370" : "26:73"} data-locale={locale} role="img">
+    <div aria-label={isArabic ? "واجهة تطبيق النادي" : "Gym app interface"} className={styles.phone} data-home-motion="float" data-node-id={isArabic ? "34:370" : "26:73"} data-locale={locale} role="img">
       <span aria-hidden="true" className={styles.phoneIsland} />
       <span className={styles.phoneTime}>9:41</span>
       <p className={styles.phoneGreeting}>{text.greeting}</p>
@@ -116,8 +116,8 @@ export function AppSection({ locale }: AppSectionProps) {
       <div aria-hidden="true" className={styles.gridLines} />
       <div className={styles.stage}>
       <div className={styles.content}>
-        <p className={styles.eyebrow}>{text.eyebrow}</p>
-        <h2 className={styles.heading} id="app-title">
+        <p className={styles.eyebrow} data-home-motion="start">{text.eyebrow}</p>
+        <h2 className={styles.heading} id="app-title" data-home-motion="start">
           <span className={styles.desktopHeading}>
             {text.desktopTitleLines.map((line, index) => <span className={index === 2 ? styles.headingTransparent : index === 3 ? styles.headingAccent : undefined} key={line}>{line}</span>)}
           </span>
@@ -125,18 +125,18 @@ export function AppSection({ locale }: AppSectionProps) {
             {text.mobileTitleLines.map((line, index) => <span className={index === 1 ? styles.headingAccent : undefined} key={line}>{line}</span>)}
           </span>
         </h2>
-        <ul className={styles.benefits}>
+        <ul className={styles.benefits} data-home-motion="rise">
           {text.benefits.map((benefit, index) => <li key={benefit}><span aria-hidden="true">{index + 1}</span>{benefit}</li>)}
         </ul>
       </div>
 
       <AppPhone locale={locale} />
 
-      <div aria-hidden="true" className={styles.mealToast}>
+      <div aria-hidden="true" className={styles.mealToast} data-home-motion="focus" data-motion-order="2">
         <span className={styles.mealEmoji}>🍽️</span>
         <span><strong>{text.mealTitle}</strong><small>{text.mealMeta}</small></span>
       </div>
-      <div aria-hidden="true" className={styles.bookedToast}>{text.classBooked}</div>
+      <div aria-hidden="true" className={styles.bookedToast} data-home-motion="focus" data-motion-order="3">{text.classBooked}</div>
       </div>
     </section>
   );

@@ -15,10 +15,10 @@ export function Reviews({ locale }: { locale: AppLocale }) {
     <section aria-labelledby="reviews-title" className={styles.section} data-locale={locale} data-node-id={isArabic ? "34:415" : "26:118"} dir={isArabic ? "rtl" : "ltr"} id="reviews">
       <div className={styles.stage}>
       <div className={styles.headingGroup}>
-        <p className={styles.eyebrow}>{text.eyebrow}</p>
-        <h2 id="reviews-title"><span>{text.first}</span><span>{text.second}</span></h2>
+        <p className={styles.eyebrow} data-home-motion="fade">{text.eyebrow}</p>
+        <h2 id="reviews-title" data-home-motion="start"><span>{text.first}</span><span>{text.second}</span></h2>
       </div>
-      <div className={styles.rating}>
+      <div className={styles.rating} data-home-motion="focus">
         <strong>4.9</strong>
         <span>{text.count}</span>
       </div>

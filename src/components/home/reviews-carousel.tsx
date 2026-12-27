@@ -30,7 +30,7 @@ export function ReviewsCarousel({ locale }: { locale: AppLocale }) {
     >
       <div className={styles.track}>
         {reviews[locale].map((review, index) => (
-          <article className={styles.card} data-inverse={index % 2 === 1} key={review.name}>
+          <article className={styles.card} data-inverse={index % 2 === 1} key={review.name} data-home-motion="rise" data-motion-order={index % 3}>
             <p className={styles.mobileRating}>{mobileRating[locale]}</p>
             <p className={styles.stars} aria-label={isArabic ? "خمسة نجوم" : "Five stars"}>★★★★★</p>
             <blockquote>

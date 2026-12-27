@@ -106,6 +106,7 @@ export function Hero({ locale }: HeroProps) {
       <div className={styles.content}>
         <p
           className={styles.eyebrow}
+          data-home-motion="hero"
           data-node-id={isArabic ? "34:29" : "23:38"}
           data-node-id-mobile={isArabic ? "34:601" : "29:127"}
         >
@@ -115,6 +116,8 @@ export function Hero({ locale }: HeroProps) {
         <h1 className={styles.headline} id="home-hero-title">
           {content.lines.map((line, index) => (
             <span
+              data-home-motion="hero"
+              data-motion-order={index + 1}
               className={
                 index === 1
                   ? styles.outlineLine
@@ -141,13 +144,15 @@ export function Hero({ locale }: HeroProps) {
 
         <p
           className={styles.description}
+          data-home-motion="hero"
+          data-motion-order="3"
           data-node-id={isArabic ? "34:34" : "23:43"}
           data-node-id-mobile={isArabic ? "34:605" : "29:131"}
         >
           {content.description}
         </p>
 
-        <div className={styles.actions}>
+        <div className={styles.actions} data-home-motion="hero" data-motion-order="4">
           <Button
             href="/register"
             className={`${styles.actionButton} ${styles.primaryButton}`}
@@ -168,6 +173,7 @@ export function Hero({ locale }: HeroProps) {
         <div
           aria-label={isArabic ? "إحصائيات ANAN" : "ANAN statistics"}
           className={styles.stats}
+          data-home-motion="rise"
         >
           {content.stats.map((stat) => (
             <div className={styles.stat} key={stat.label}>

@@ -48,14 +48,14 @@ export function Services({ locale }: { locale: AppLocale }) {
     >
       <div className={styles.inner}>
         <header className={styles.header}>
-          <div className={styles.headingBlock}>
+          <div className={styles.headingBlock} data-home-motion="start">
             <p className={styles.eyebrow}>{copy.eyebrow}</p>
             <h2 className={styles.heading} id="services-title">
               <span>{copy.heading[0]}</span>
               <span className={styles.headingAccent}>{copy.heading[1]}</span>
             </h2>
           </div>
-          <div className={styles.intro}>
+          <div className={styles.intro} data-home-motion="end">
             <p className={styles.description}>
               <span className={styles.desktopDescription}>
                 {copy.description}
@@ -86,7 +86,7 @@ export function Services({ locale }: { locale: AppLocale }) {
             const currencyIconExists = hasPublicAsset("/icons/saudi-riyal.svg");
 
             return (
-              <li className={styles.card} key={service.id}>
+              <li className={styles.card} key={service.id} data-home-motion="rise" data-motion-order={index % 4}>
                 <Link aria-label={`${copy.cta}: ${item.title}`} className={styles.cardLink} href={`/services/${service.id}`}>
                 <div className={styles.imageFrame}>
                   {imageExists && (

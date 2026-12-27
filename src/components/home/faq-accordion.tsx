@@ -17,7 +17,7 @@ export function FaqAccordion({ locale }: { locale: AppLocale }) {
         const questionId = `faq-question-${locale}-${index + 1}`;
 
         return (
-          <article className={styles.item} data-open={open} key={item.question}>
+          <article className={styles.item} data-open={open} key={item.question} data-home-motion="end" data-motion-order={index % 3}>
             <div className={styles.itemHeader}>
               <button
                 aria-controls={answerId}

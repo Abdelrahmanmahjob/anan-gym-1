@@ -8,6 +8,7 @@ import { AppSection } from "@/components/home/app-section";
 import { Reviews } from "@/components/home/reviews";
 import { FAQ } from "@/components/home/faq";
 import { Marquee } from "@/components/design-system/marquee";
+import { HomeMotion } from "@/components/home/home-motion";
 import { routing, type AppLocale } from "@/i18n/routing";
 
 type HomePageProps = Readonly<{
@@ -21,6 +22,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <main id="main-content">
+      <HomeMotion />
       <Hero locale={locale as AppLocale} />
       <Marquee locale={locale as AppLocale} />
       <Services locale={locale as AppLocale} />

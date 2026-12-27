@@ -115,7 +115,7 @@ export function Plans({ locale }: { locale: AppLocale }) {
     <section aria-labelledby="plans-title" className={styles.section} dir={isArabic ? "rtl" : "ltr"} id="plans">
       <div className={styles.inner}>
         <header className={styles.header}>
-          <div className={styles.headingBlock}>
+          <div className={styles.headingBlock} data-home-motion="start">
             <p className={styles.eyebrow}>{labels.eyebrow}</p>
             <h2 className={styles.heading} id="plans-title">
               <span>{labels.heading[0]}</span>
@@ -173,6 +173,8 @@ export function Plans({ locale }: { locale: AppLocale }) {
                   <article
                     aria-label={item.name}
                     className={styles.planCard}
+                    data-home-motion="rise"
+                    data-motion-order={plans.indexOf(plan) % 3}
                     data-billing={billing}
                     data-featured={Boolean(plan.featured)}
                     data-plan-id={plan.id}
@@ -236,7 +238,7 @@ export function Plans({ locale }: { locale: AppLocale }) {
           </div>
         </div>
 
-        <ul aria-label={labels.carousel} className={styles.perks}>
+        <ul aria-label={labels.carousel} className={styles.perks} data-home-motion="fade">
           {planPerks[locale].map((perk) => <li key={perk}>{perk}</li>)}
         </ul>
       </div>

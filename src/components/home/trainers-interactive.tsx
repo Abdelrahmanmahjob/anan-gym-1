@@ -80,7 +80,7 @@ export function TrainersInteractive({ imagesAvailable, locale }: TrainersInterac
   return (
     <section aria-labelledby="trainers-title" className={styles.section} dir={isArabic ? "rtl" : "ltr"} id="trainers">
       <div className={styles.inner}>
-        <header className={styles.header}>
+        <header className={styles.header} data-home-motion="start">
           <p className={styles.eyebrow}>{labels.eyebrow}</p>
           <h2 className={styles.heading} id="trainers-title">
             <span>{labels.heading[0]}</span>
@@ -111,6 +111,8 @@ export function TrainersInteractive({ imagesAvailable, locale }: TrainersInterac
                   <article
                     aria-label={`${labels.slide} ${index + 1}: ${item.name}`}
                     className={styles.card}
+                    data-home-motion="focus"
+                    data-motion-order={index % 3}
                     data-trainer-index={index}
                     dir={isArabic ? "rtl" : "ltr"}
                     key={trainer.id}

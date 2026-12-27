@@ -104,14 +104,14 @@ export function ClassesInteractive({ imagesAvailable, locale }: ClassesInteracti
     >
       <div className={styles.inner}>
         <header className={styles.header}>
-          <div className={styles.headingBlock}>
+          <div className={styles.headingBlock} data-home-motion="start">
             <p className={styles.eyebrow}>{labels.eyebrow}</p>
             <h2 className={styles.heading} id="classes-title">
               <span>{labels.heading[0]}</span>
               <span className={styles.headingAccent}>{labels.heading[1]}</span>
             </h2>
           </div>
-          <p className={styles.description}>{labels.description}</p>
+          <p className={styles.description} data-home-motion="end">{labels.description}</p>
         </header>
 
         <div aria-label={labels.carouselLabel} className={styles.desktopDeck} role="group">
@@ -123,6 +123,8 @@ export function ClassesInteractive({ imagesAvailable, locale }: ClassesInteracti
               <article
                 aria-current={isActive ? "true" : undefined}
                 className={styles.desktopCard}
+                data-home-motion="focus"
+                data-motion-order={index}
                 data-active={isActive}
                 key={classCard.id}
                 onFocusCapture={() => setActiveDesktopCard(index)}
@@ -188,6 +190,8 @@ export function ClassesInteractive({ imagesAvailable, locale }: ClassesInteracti
                   aria-label={cardCopy.accessibleName}
                   aria-pressed={isActive}
                   className={styles.mobileCard}
+                  data-home-motion="focus"
+                  data-motion-order={index % 3}
                   data-slide-index={index}
                   key={classCard.id}
                   onClick={() => setActiveMobileCard(index)}
@@ -228,7 +232,7 @@ export function ClassesInteractive({ imagesAvailable, locale }: ClassesInteracti
         </div>
 
         <div aria-labelledby="classes-week-title" className={styles.schedule}>
-          <h3 className={styles.weekTitle} id="classes-week-title">{labels.week}</h3>
+          <h3 className={styles.weekTitle} id="classes-week-title" data-home-motion="rise">{labels.week}</h3>
           <div className={styles.dayScroller}>
             <div aria-label={labels.week} className={styles.dayList} role="group">
               {weekdays.map((day) => (
