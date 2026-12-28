@@ -34,9 +34,22 @@ export function GlobalCTA({ locale }: { locale: AppLocale }) {
   const hasImage = hasPublicAsset(backgroundImage);
 
   return (
-    <section aria-labelledby="global-cta-title" className={styles.section} data-locale={locale} data-node-id={isArabic ? "34:478" : "28:77"} dir={isArabic ? "rtl" : "ltr"}>
+    <section
+      aria-labelledby="global-cta-title"
+      className={styles.section}
+      data-locale={locale}
+      data-node-id={isArabic ? "34:478" : "28:77"}
+      dir={isArabic ? "rtl" : "ltr"}
+    >
       {hasImage && (
-        <Image alt="" className={styles.backgroundImage} fill priority={false} sizes="100vw" src={backgroundImage} />
+        <Image
+          alt=""
+          className={styles.backgroundImage}
+          fill
+          priority={false}
+          sizes="100vw"
+          src={backgroundImage}
+        />
       )}
       <span aria-hidden="true" className={styles.overlay} />
       <h2 className={styles.headline} id="global-cta-title">
@@ -45,11 +58,26 @@ export function GlobalCTA({ locale }: { locale: AppLocale }) {
       </h2>
       <p className={styles.description}>
         <span className={styles.desktopDescription}>{text.description}</span>
-        <span className={styles.mobileDescription}>{text.mobileDescription}</span>
+        <span className={styles.mobileDescription}>
+          {text.mobileDescription}
+        </span>
       </p>
       <div className={styles.actions}>
-        <Button className={styles.joinButton} direction={isArabic ? "rtl" : "ltr"} label={text.join} showArrow variant="primary" />
-        <Button className={styles.trialButton} direction={isArabic ? "rtl" : "ltr"} label={text.trial} showArrow={false} variant="outline" />
+        <Button
+          href="/register"
+          className={styles.joinButton}
+          direction={isArabic ? "rtl" : "ltr"}
+          label={text.join}
+          showArrow
+          variant="primary"
+        />
+        <Button
+          className={styles.trialButton}
+          direction={isArabic ? "rtl" : "ltr"}
+          label={text.trial}
+          showArrow={false}
+          variant="outline"
+        />
       </div>
     </section>
   );
